@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://folio.dev/schemas/catalog.schema.json",
+  "title": "Folio Design Catalog",
+  "type": "object",
+  "required": ["schemaVersion", "catalog", "designs"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "catalog": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designs": {
+      "type": "array",
+      "items": {
+        "$ref": "./design.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}
