@@ -1,4 +1,434 @@
 {
   "$schema": "../schemas/component-catalog.schema.json",
-  "components": []
+  "components": [
+    {
+      "id": "cover",
+      "name": "Cover",
+      "version": "1.0.0",
+      "type": "cover",
+      "description": "Reusable cover component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "header",
+      "name": "Header",
+      "version": "1.0.0",
+      "type": "header",
+      "description": "Reusable header component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "version": "1.0.0",
+      "type": "footer",
+      "description": "Reusable footer component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "toc",
+      "name": "Table of Contents",
+      "version": "1.0.0",
+      "type": "toc",
+      "description": "Reusable table of contents component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "section",
+      "name": "Section",
+      "version": "1.0.0",
+      "type": "section",
+      "description": "Reusable section component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "callout",
+      "name": "Callout",
+      "version": "1.0.0",
+      "type": "callout",
+      "description": "Reusable callout component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "version": "1.0.0",
+      "type": "table",
+      "description": "Reusable table component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "code-block",
+      "name": "Code Block",
+      "version": "1.0.0",
+      "type": "code-block",
+      "description": "Reusable code block component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "Quote",
+      "version": "1.0.0",
+      "type": "quote",
+      "description": "Reusable quote component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "figure",
+      "name": "Figure",
+      "version": "1.0.0",
+      "type": "figure",
+      "description": "Reusable figure component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    },
+    {
+      "id": "bibliography",
+      "name": "Bibliography",
+      "version": "1.0.0",
+      "type": "bibliography",
+      "description": "Reusable bibliography component for documentation-as-code documents.",
+      "implementations": [
+        {
+          "engine": "typst",
+          "entrypoint": "typst/folio-components.typ",
+          "source": "typst/folio-components.typ"
+        },
+        {
+          "engine": "latex",
+          "entrypoint": "latex/folio-components.sty",
+          "source": "latex/folio-components.sty"
+        },
+        {
+          "engine": "tectonic",
+          "entrypoint": "tectonic/folio-components.sty",
+          "source": "tectonic/folio-components.sty"
+        },
+        {
+          "engine": "quarto",
+          "entrypoint": "quarto/folio-components.lua",
+          "source": "quarto/folio-components.lua"
+        },
+        {
+          "engine": "pandoc",
+          "entrypoint": "pandoc/folio-components.lua",
+          "source": "pandoc/folio-components.lua"
+        },
+        {
+          "engine": "html",
+          "entrypoint": "html/folio-components.css",
+          "source": "html/folio-components.css"
+        }
+      ]
+    }
+  ]
 }
