@@ -1,0 +1,44 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{folio-components}[2026/12/17 Folio document components]
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{longtable}
+\RequirePackage{listings}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+
+\definecolor{folioaccent}{HTML}{2563EB}
+\definecolor{foliocode}{HTML}{F2F2F2}
+\definecolor{folioinfo}{HTML}{DBEAFE}
+\definecolor{foliowarning}{HTML}{FEF3C7}
+\definecolor{foliodanger}{HTML}{FEE2E2}
+\definecolor{foliosuccess}{HTML}{DCFCE7}
+
+\newcommand{\folioCover}[4]{%
+  \begin{titlepage}\centering
+  \color{folioaccent}\rule{\textwidth}{4pt}\vfill
+  {\Huge\bfseries #1\par}\vspace{0.5cm}
+  {\Large\color{gray} #2\par}\vfill
+  {\large #3\par}\vspace{0.25cm}{\large\color{gray} #4\par}
+  \end{titlepage}}
+
+\newcommand{\folioHeader}[2]{\fancyhead[L]{\small\color{gray}#1}\fancyhead[R]{\small\color{folioaccent}#2}}
+\newcommand{\folioFooter}[2]{\fancyfoot[L]{\small\color{gray}#1}\fancyfoot[R]{\small\color{gray}#2\quad\thepage}\pagestyle{fancy}}
+\newcommand{\folioContents}{\tableofcontents\clearpage}
+\newcommand{\folioSection}[2][1]{\ifcase#1\section{#2}\or\section{#2}\or\subsection{#2}\or\subsubsection{#2}\fi}
+
+\newenvironment{folioCallout}[2][info]{%
+  \begin{tcolorbox}[colback=folio#1!15,colframe=folio#1, title=#2, arc=2pt, boxrule=0.5pt]
+}{\end{tcolorbox}}
+
+\newenvironment{folioCode}[1][text]{%
+  \lstset{backgroundcolor=\color{foliocode},basicstyle=\ttfamily\small,frame=single,breaklines=true,language=#1}
+  \begin{lstlisting}
+}{\end{lstlisting}}
+
+\newenvironment{folioQuote}{\begin{quote}\itshape\leftskip=1em\color{gray}}{\end{quote}}
+\newcommand{\folioTable}[1]{\begin{longtable}{#1}}
+\newcommand{\endFolioTable}{\end{longtable}}
+\newcommand{\folioFigure}[2]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\end{figure}}
+\newcommand{\folioBibliography}{\printbibliography}
