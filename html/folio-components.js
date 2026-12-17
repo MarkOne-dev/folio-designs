@@ -3,8 +3,10 @@ class FolioCallout extends HTMLElement {
     const kind = this.getAttribute('kind') || 'info';
     const title = this.getAttribute('title') || kind[0].toUpperCase() + kind.slice(1);
     this.classList.add('folio-callout', `folio-callout-${kind}`);
+    const content = this.innerHTML;
     this.innerHTML = `<div class="folio-callout-title"></div><div class="folio-callout-content"></div>`;
     this.querySelector('.folio-callout-title').textContent = title;
+    this.querySelector('.folio-callout-content').innerHTML = content;
   }
 }
 

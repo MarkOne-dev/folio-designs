@@ -16,6 +16,10 @@ folio-designs/
 │   └── design.schema.json
 ├── components/
 │   └── index.json
+├── site/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
 ├── typst/
 ├── latex/
 ├── tectonic/
@@ -46,6 +50,10 @@ Each component must declare:
 - Optional variants, content slots, configuration options, and dependencies.
 
 A component is engine-agnostic at the catalog level. Its implementation points to the source file for each supported engine, allowing the same component contract to be reused by Typst, LaTeX, Quarto, Pandoc, or HTML designs.
+
+## Component gallery
+
+The static gallery under `site/` previews the component library without requiring a rendering engine. Open `site/index.html` directly in a browser or serve the repository with any static file server. The gallery includes an engine selector, rendered examples for every component, and the `modern-report` preset overview.
 
 All metadata and source code in this repository must be written in English.
 
