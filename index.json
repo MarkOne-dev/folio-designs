@@ -2,5 +2,6 @@
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": "1.0.0",
   "catalog": "folio-designs",
-  "designs": []
+  "designs": [],
+  "components": []
 }

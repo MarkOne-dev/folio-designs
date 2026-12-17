@@ -3,7 +3,7 @@
   "$id": "https://folio.dev/schemas/catalog.schema.json",
   "title": "Folio Design Catalog",
   "type": "object",
-  "required": ["schemaVersion", "catalog", "designs"],
+  "required": ["schemaVersion", "catalog", "designs", "components"],
   "properties": {
     "$schema": {
       "type": "string",
@@ -21,6 +21,12 @@
       "type": "array",
       "items": {
         "$ref": "./design.schema.json"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "./component.schema.json"
       }
     }
   },

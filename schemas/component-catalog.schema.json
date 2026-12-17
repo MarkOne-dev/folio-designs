@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://folio.dev/schemas/component-catalog.schema.json",
+  "title": "Folio Component Catalog",
+  "type": "object",
+  "required": ["components"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "./component.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

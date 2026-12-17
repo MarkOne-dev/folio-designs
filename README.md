@@ -11,7 +11,11 @@ folio-designs/
 ├── index.json
 ├── schemas/
 │   ├── catalog.schema.json
+│   ├── component-catalog.schema.json
+│   ├── component.schema.json
 │   └── design.schema.json
+├── components/
+│   └── index.json
 ├── typst/
 ├── latex/
 ├── tectonic/
@@ -22,7 +26,7 @@ folio-designs/
 
 ## Catalog contract
 
-`index.json` is the catalog entrypoint. It contains the available designs and references the JSON Schema definitions under `schemas/`.
+`index.json` is the catalog entrypoint. It contains the available designs and reusable components, and references the JSON Schema definitions under `schemas/`. `components/index.json` is the standalone component catalog for clients that only need component discovery.
 
 Each design must declare:
 
@@ -33,6 +37,15 @@ Each design must declare:
 - A human-readable `description`.
 - An engine-specific `entrypoint`.
 - Optional reusable `components` and `tags`.
+
+Each component must declare:
+
+- A stable kebab-case `id` and semantic `version`.
+- A component `type`, such as `header`, `footer`, `callout`, `table`, or `code-block`.
+- At least one engine-specific implementation and entrypoint.
+- Optional variants, content slots, configuration options, and dependencies.
+
+A component is engine-agnostic at the catalog level. Its implementation points to the source file for each supported engine, allowing the same component contract to be reused by Typst, LaTeX, Quarto, Pandoc, or HTML designs.
 
 All metadata and source code in this repository must be written in English.
 
