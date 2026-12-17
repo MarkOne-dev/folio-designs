@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/design.schema.json",
+  "id": "modern-report",
+  "name": "Modern Report",
+  "version": "1.0.0",
+  "engine": "quarto",
+  "category": "reports",
+  "description": "A clean technical report preset with reusable Quarto components.",
+  "entrypoint": "quarto/modern-report/report.qmd",
+  "components": ["cover", "header", "footer", "toc", "section", "callout", "table", "code-block", "quote", "figure", "bibliography"],
+  "tags": ["technical", "professional", "minimal"]
+}

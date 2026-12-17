@@ -1,0 +1,8 @@
+project:
+  type: default
+format:
+  html:
+    toc: true
+    theme: default
+filters:
+  - ../folio-components.lua

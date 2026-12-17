@@ -1,0 +1,19 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../folio-components}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{hyperref}
+\begin{document}
+\folioCover{Modern Report}{A documentation-as-code preset}{Folio}{2026}
+\folioHeader{Folio Designs}{Modern Report}
+\folioFooter{Documentation as code}{}
+\folioContents
+\folioSection{Introduction}
+This preset demonstrates reusable document components for Folio.
+\begin{folioCallout}{About this preset}
+Components are defined once and implemented per rendering engine.
+\end{folioCallout}
+\folioSection{Implementation}
+\begin{folioCode}[Python]
+print("Hello from Folio")
+\end{folioCode}
+\end{document}

@@ -2,7 +2,176 @@
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": "1.0.0",
   "catalog": "folio-designs",
-  "designs": [],
+  "designs": [
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "typst",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable headers, footers, callouts, tables, and code blocks.",
+      "entrypoint": "typst/modern-report/main.typ",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    },
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "latex",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable document components.",
+      "entrypoint": "latex/modern-report/main.tex",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    },
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "tectonic",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable document components.",
+      "entrypoint": "tectonic/modern-report/main.tex",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    },
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "quarto",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable Quarto components.",
+      "entrypoint": "quarto/modern-report/report.qmd",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    },
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "pandoc",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable Pandoc components.",
+      "entrypoint": "pandoc/modern-report/report.md",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    },
+    {
+      "$schema": "../../schemas/design.schema.json",
+      "id": "modern-report",
+      "name": "Modern Report",
+      "version": "1.0.0",
+      "engine": "html",
+      "category": "reports",
+      "description": "A clean technical report preset with reusable semantic HTML components.",
+      "entrypoint": "html/modern-report/index.html",
+      "components": [
+        "cover",
+        "header",
+        "footer",
+        "toc",
+        "section",
+        "callout",
+        "table",
+        "code-block",
+        "quote",
+        "figure",
+        "bibliography"
+      ],
+      "tags": [
+        "technical",
+        "professional",
+        "minimal"
+      ]
+    }
+  ],
   "components": [
     {
       "id": "cover",
