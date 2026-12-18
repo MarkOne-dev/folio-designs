@@ -53,4 +53,10 @@
   body
 }
 
-#let apply-minimal-table = minimal-table
+#let apply(theme: "light", accent: auto, body) = minimal-table(
+  theme: theme,
+  accent: accent,
+  body,
+)
+
+#let apply-minimal-table = apply

@@ -46,4 +46,9 @@
   body
 }
 
-#let apply-numbered-section-header = numbered-section-header
+#let apply(theme: "light", accent: auto, body) = numbered-section-header(
+  theme: theme,
+  body,
+)
+
+#let apply-numbered-section-header = apply

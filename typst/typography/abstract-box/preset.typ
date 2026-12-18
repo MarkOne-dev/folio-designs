@@ -49,3 +49,12 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show quote.where(block: true): it => abstract-box(
+    theme: theme,
+    title: if it.attribution != none { it.attribution } else { "Abstract" },
+    it.body,
+  )
+  body
+}

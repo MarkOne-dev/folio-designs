@@ -26,7 +26,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "academic-running-head",
@@ -55,7 +55,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "academic-table",
@@ -84,7 +84,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "api-endpoint",
@@ -206,7 +206,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "callout-box",
@@ -237,7 +237,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "callout-figure",
@@ -332,7 +332,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "citation-block",
@@ -361,7 +361,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "clean-footer",
@@ -390,7 +390,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "code-block",
@@ -423,7 +423,7 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "comparison-grid",
@@ -456,7 +456,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "corporate-chrome",
@@ -485,7 +485,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "definition-list",
@@ -514,7 +514,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "diff-block",
@@ -543,7 +543,7 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "doc-header",
@@ -574,7 +574,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "donut-chart",
@@ -632,7 +632,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "exec-summary",
@@ -665,7 +665,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "figure-frame",
@@ -725,7 +725,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "formula-box",
@@ -783,7 +783,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "gallery-grid",
@@ -905,7 +905,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "meta-grid",
@@ -965,7 +965,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "minimal-table",
@@ -998,7 +998,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "numbered-section-header",
@@ -1027,7 +1027,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "pricing-table",
@@ -1056,7 +1056,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "priority-badge",
@@ -1147,7 +1147,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "risk-matrix",
@@ -1176,7 +1176,7 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "schema-card",
@@ -1391,7 +1391,7 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "theorem-box",
@@ -1420,7 +1420,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "thesis-book-chrome",
@@ -1449,7 +1449,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global"
+    "apply_mode": "slot"
   },
   {
     "id": "thesis-cover",
@@ -1478,7 +1478,7 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot"
   },
   {
     "id": "timeline",

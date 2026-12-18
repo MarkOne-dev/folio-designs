@@ -53,4 +53,9 @@
   body
 }
 
-#let apply-academic-running-head = academic-running-head
+#let apply(theme: "light", accent: auto, body) = academic-running-head(
+  theme: theme,
+  body,
+)
+
+#let apply-academic-running-head = apply

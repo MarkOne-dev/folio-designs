@@ -81,4 +81,10 @@
   body
 }
 
-#let apply-corporate-chrome = corporate-chrome
+#let apply(theme: "light", accent: auto, body) = corporate-chrome(
+  theme: theme,
+  accent: accent,
+  body,
+)
+
+#let apply-corporate-chrome = apply

@@ -57,14 +57,18 @@
   )
 }
 
-#let apply-quote-card(
+#let apply(
   theme: "dark", // "dark" | "light"
+  accent: auto,
   body,
 ) = {
   show quote.where(block: true): it => quote-card(
     theme: theme,
+    accent: accent,
     author: it.attribution,
     it.body,
   )
   body
 }
+
+#let apply-quote-card = apply

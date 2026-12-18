@@ -69,4 +69,9 @@
   body
 }
 
-#let apply-minimal-page-chrome = minimal-page-chrome
+#let apply(theme: "light", accent: auto, body) = minimal-page-chrome(
+  theme: theme,
+  body,
+)
+
+#let apply-minimal-page-chrome = apply

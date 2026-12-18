@@ -52,3 +52,13 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show quote.where(block: true): it => theorem-box(
+    theme: theme,
+    kind: if it.attribution != none { it.attribution } else { "Note" },
+    accent: accent,
+    it.body,
+  )
+  body
+}

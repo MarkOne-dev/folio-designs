@@ -53,4 +53,9 @@
   body
 }
 
-#let apply-thesis-book-chrome = thesis-book-chrome
+#let apply(theme: "light", accent: auto, body) = thesis-book-chrome(
+  theme: theme,
+  body,
+)
+
+#let apply-thesis-book-chrome = apply
