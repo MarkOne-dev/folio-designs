@@ -1,8 +1,10 @@
+use gpui_kit::assets::Assets;
 use gpui_kit::component::button::*;
 use gpui_kit::component::label::Label;
 use gpui_kit::component::*;
 use gpui_kit::prelude::*;
 use gpui_kit::*;
+use std::borrow::Cow;
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
 
@@ -99,8 +101,17 @@ pub fn run() -> Result<(), JsValue> {
     #[cfg(not(target_family = "wasm"))]
     let app = gpui_kit::application();
 
+    let app = app.with_assets(Assets::new("/folio-designs/"));
     let launch = |cx: &mut App| {
         gpui_kit::init(cx);
+        let ui_font = Cow::Borrowed(include_bytes!("../fonts/Inter-Regular.ttf").as_slice());
+        let mono_font =
+            Cow::Borrowed(include_bytes!("../fonts/JetBrainsMono-Regular.ttf").as_slice());
+        let system_font =
+            Cow::Borrowed(include_bytes!("../fonts/IBMPlexSans-Regular.ttf").as_slice());
+        cx.text_system()
+            .add_fonts(vec![ui_font, mono_font, system_font])
+            .expect("Failed to load embedded fonts");
         gpui_kit::open_window(WindowOptions::default(), cx, |_, cx| {
             cx.new(|_| Gallery {
                 selected_engine: "HTML",
