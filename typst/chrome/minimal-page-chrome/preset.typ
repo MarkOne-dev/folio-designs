@@ -68,3 +68,5 @@
   )
   body
 }
+
+#let apply-minimal-page-chrome = minimal-page-chrome

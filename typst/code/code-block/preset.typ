@@ -123,3 +123,5 @@
 
   body
 }
+
+#let apply-code-block = code-block-theme

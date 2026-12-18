@@ -52,3 +52,5 @@
   )
   body
 }
+
+#let apply-thesis-book-chrome = thesis-book-chrome

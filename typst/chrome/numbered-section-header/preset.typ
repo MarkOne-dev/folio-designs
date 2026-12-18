@@ -45,3 +45,5 @@
   )
   body
 }
+
+#let apply-numbered-section-header = numbered-section-header
