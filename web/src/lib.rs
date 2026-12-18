@@ -1,6 +1,7 @@
 use gpui_kit::assets::Assets;
 use gpui_kit::component::button::*;
 use gpui_kit::component::label::Label;
+use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::*;
 use gpui_kit::prelude::*;
 use gpui_kit::*;
@@ -13,71 +14,412 @@ thread_local! {
     static APPLICATION: RefCell<Option<ApplicationHandle>> = const { RefCell::new(None) };
 }
 
+struct ComponentEntry {
+    name: &'static str,
+    kind: &'static str,
+    description: &'static str,
+}
+
+const COMPONENTS: [ComponentEntry; 10] = [
+    ComponentEntry {
+        name: "Cover",
+        kind: "folio-cover",
+        description: "A considered opening for every document.",
+    },
+    ComponentEntry {
+        name: "Header",
+        kind: "folio-header",
+        description: "Persistent context for every page.",
+    },
+    ComponentEntry {
+        name: "Footer",
+        kind: "folio-footer",
+        description: "Page metadata and navigation.",
+    },
+    ComponentEntry {
+        name: "Table of contents",
+        kind: "folio-toc",
+        description: "A clear map for long-form content.",
+    },
+    ComponentEntry {
+        name: "Callout",
+        kind: "folio-callout",
+        description: "Notes, warnings, and decisions with emphasis.",
+    },
+    ComponentEntry {
+        name: "Table",
+        kind: "folio-table",
+        description: "Structured information with visual rhythm.",
+    },
+    ComponentEntry {
+        name: "Code block",
+        kind: "folio-code-block",
+        description: "Readable examples for technical content.",
+    },
+    ComponentEntry {
+        name: "Quote",
+        kind: "folio-quote",
+        description: "Give important ideas room to breathe.",
+    },
+    ComponentEntry {
+        name: "Figure",
+        kind: "folio-figure",
+        description: "Visual explanations with semantic captions.",
+    },
+    ComponentEntry {
+        name: "Bibliography",
+        kind: "folio-bibliography",
+        description: "Structured references to close the loop.",
+    },
+];
+
 struct Gallery {
+    selected: usize,
     selected_engine: &'static str,
 }
 
 impl Gallery {
-    fn component_row(name: &'static str, kind: &'static str) -> impl IntoElement {
+    fn component_card(selected: usize, index: usize, cx: &mut Context<Self>) -> impl IntoElement {
+        let component = &COMPONENTS[index];
+        let active = selected == index;
+        let name = component.name;
+        let kind = component.kind;
         div()
-            .h_flex()
-            .justify_between()
-            .items_center()
-            .w_full()
-            .p_3()
-            .border_b_1()
-            .child(Label::new(name))
-            .child(Label::new(kind))
-    }
-}
-
-impl Render for Gallery {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let engine = self.selected_engine;
-        div()
+            .id(SharedString::from(format!("component-card-{index}")))
             .v_flex()
-            .size_full()
-            .p_8()
-            .gap_6()
-            .child(
-                div()
-                    .v_flex()
-                    .gap_2()
-                    .child(Label::new("Folio Designs"))
-                    .child(Label::new("Reusable document components"))
-                    .child(Label::new("WebAssembly gallery powered by GPUI Kit")),
-            )
+            .gap_2()
+            .p_4()
+            .rounded_lg()
+            .border_1()
+            .border_color(if active {
+                cx.theme().primary
+            } else {
+                cx.theme().border
+            })
+            .bg(if active {
+                cx.theme().accent
+            } else {
+                cx.theme().background
+            })
+            .cursor_pointer()
+            .on_click(cx.listener(move |this, _, _, cx| {
+                this.selected = index;
+                cx.notify();
+            }))
             .child(
                 div()
                     .h_flex()
                     .items_center()
-                    .gap_3()
-                    .child(Label::new("Preview engine"))
+                    .justify_between()
+                    .child(Label::new(name))
                     .child(
-                        Button::new("typst")
-                            .label(engine)
-                            .primary()
-                            .on_click(cx.listener(|this, _, _, _| {
-                                this.selected_engine = "Typst";
-                            })),
+                        div()
+                            .px_2()
+                            .py_1()
+                            .rounded_full()
+                            .bg(cx.theme().muted)
+                            .child(Label::new(format!("0{}", index + 1))),
+                    ),
+            )
+            .child(
+                div()
+                    .text_xs()
+                    .text_color(cx.theme().muted_foreground)
+                    .child(kind),
+            )
+    }
+
+    fn preview(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let component = &COMPONENTS[self.selected];
+        let accent = cx.theme().primary;
+        let surface = cx.theme().secondary;
+        let border = cx.theme().border;
+
+        div()
+            .v_flex()
+            .gap_5()
+            .size_full()
+            .p_6()
+            .rounded_lg()
+            .bg(cx.theme().background)
+            .border_1()
+            .border_color(border)
+            .child(
+                div()
+                    .h_flex()
+                    .justify_between()
+                    .items_start()
+                    .child(
+                        div()
+                            .v_flex()
+                            .gap_1()
+                            .child(Label::new(component.name))
+                            .child(
+                                div()
+                                    .text_sm()
+                                    .text_color(cx.theme().muted_foreground)
+                                    .child(component.description),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .px_3()
+                            .py_1()
+                            .rounded_full()
+                            .bg(cx.theme().accent)
+                            .child(Label::new(component.kind)),
                     ),
             )
             .child(
                 div()
                     .v_flex()
-                    .gap_1()
-                    .w_full()
-                    .child(Label::new("COMPONENTS"))
-                    .child(Self::component_row("Cover", "folio-cover"))
-                    .child(Self::component_row("Header", "folio-header"))
-                    .child(Self::component_row("Footer", "folio-footer"))
-                    .child(Self::component_row("Table of contents", "folio-toc"))
-                    .child(Self::component_row("Callout", "folio-callout"))
-                    .child(Self::component_row("Table", "folio-table"))
-                    .child(Self::component_row("Code block", "folio-code-block"))
-                    .child(Self::component_row("Quote", "folio-quote"))
-                    .child(Self::component_row("Figure", "folio-figure"))
-                    .child(Self::component_row("Bibliography", "folio-bibliography")),
+                    .gap_4()
+                    .flex_1()
+                    .p_8()
+                    .rounded_lg()
+                    .bg(surface)
+                    .child(
+                        div()
+                            .h_flex()
+                            .justify_between()
+                            .items_center()
+                            .pb_3()
+                            .border_b_1()
+                            .border_color(border)
+                            .child(Label::new("Folio Designs"))
+                            .child(
+                                div()
+                                    .text_sm()
+                                    .text_color(cx.theme().muted_foreground)
+                                    .child(self.selected_engine),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .v_flex()
+                            .gap_3()
+                            .mt_6()
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap_3()
+                                    .items_center()
+                                    .child(div().size_3().rounded_full().bg(accent))
+                                    .child(Label::new(component.name)),
+                            )
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap_2()
+                                    .child(div().h_2().w_24().rounded_sm().bg(accent))
+                                    .child(div().h_2().w_40().rounded_sm().bg(border))
+                                    .child(div().h_2().w_16().rounded_sm().bg(border)),
+                            )
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap_2()
+                                    .child(div().h_2().w_40().rounded_sm().bg(border))
+                                    .child(div().h_2().w_20().rounded_sm().bg(border)),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .mt_auto()
+                            .h_flex()
+                            .justify_between()
+                            .items_center()
+                            .pt_4()
+                            .border_t_1()
+                            .border_color(border)
+                            .child(Label::new("Rendered component preview"))
+                            .child(Label::new("v1.0.0")),
+                    ),
+            )
+    }
+}
+
+impl Render for Gallery {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let component = &COMPONENTS[self.selected];
+        let engines = ["HTML", "Typst", "LaTeX", "Quarto", "Pandoc"];
+        let selected = self.selected;
+        let mut component_cards = Vec::new();
+        for index in 0..COMPONENTS.len() {
+            component_cards.push(Self::component_card(selected, index, cx).into_any_element());
+        }
+
+        div()
+            .v_flex()
+            .size_full()
+            .bg(cx.theme().background)
+            .child(
+                div()
+                    .h_flex()
+                    .items_center()
+                    .justify_between()
+                    .px_6()
+                    .py_4()
+                    .border_b_1()
+                    .border_color(cx.theme().border)
+                    .child(
+                        div()
+                            .h_flex()
+                            .items_center()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .size_8()
+                                    .rounded_lg()
+                                    .bg(cx.theme().primary)
+                                    .items_center()
+                                    .justify_center()
+                                    .child(Label::new("F")),
+                            )
+                            .child(
+                                div()
+                                    .v_flex()
+                                    .gap_0()
+                                    .child(Label::new("Folio Designs"))
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child("Document design system"),
+                                    ),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .h_flex()
+                            .items_center()
+                            .gap_3()
+                            .child(Label::new("modern-report"))
+                            .child(
+                                div()
+                                    .px_2()
+                                    .py_1()
+                                    .rounded_full()
+                                    .bg(cx.theme().accent)
+                                    .child(Label::new("v1.0.0")),
+                            ),
+                    ),
+            )
+            .child(
+                div()
+                    .h_flex()
+                    .flex_1()
+                    .min_h_0()
+                    .child(
+                        div()
+                            .v_flex()
+                            .w(px(265.))
+                            .h_full()
+                            .p_5()
+                            .gap_5()
+                            .border_r_1()
+                            .border_color(cx.theme().border)
+                            .child(
+                                div()
+                                    .v_flex()
+                                    .gap_1()
+                                    .child(Label::new("COMPONENT LIBRARY"))
+                                    .child(
+                                        div()
+                                            .text_sm()
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child("Choose a primitive to preview"),
+                                    ),
+                            )
+                            .child(
+                                div()
+                                    .v_flex()
+                                    .gap_1()
+                                    .flex_1()
+                                    .overflow_y_scrollbar()
+                                    .children((0..COMPONENTS.len()).map(|index| {
+                                        let item = &COMPONENTS[index];
+                                        let active = self.selected == index;
+                                        Button::new(SharedString::from(format!("nav-{index}")))
+                                            .label(item.name)
+                                            .when(active, |button| button.primary())
+                                            .when(!active, |button| button.ghost())
+                                            .on_click(cx.listener(move |this, _, _, cx| {
+                                                this.selected = index;
+                                                cx.notify();
+                                            }))
+                                    })),
+                            )
+                            .child(
+                                div()
+                                    .v_flex()
+                                    .gap_1()
+                                    .p_3()
+                                    .rounded_lg()
+                                    .bg(cx.theme().secondary)
+                                    .child(Label::new("PRESET"))
+                                    .child(Label::new("Modern Report"))
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child("11 components · 6 engines"),
+                                    ),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .v_flex()
+                            .gap_5()
+                            .flex_1()
+                            .min_w_0()
+                            .p_6()
+                            .overflow_y_scrollbar()
+                            .child(
+                                div()
+                                    .v_flex()
+                                    .gap_1()
+                                    .child(Label::new("Component gallery"))
+                                    .child(
+                                        div()
+                                            .text_sm()
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child("Explore the visual language behind Folio documents."),
+                                    ),
+                            )
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap_2()
+                                    .children(engines.into_iter().map(|engine| {
+                                        let active = self.selected_engine == engine;
+                                        Button::new(SharedString::from(format!("engine-{engine}")))
+                                            .label(engine)
+                                            .when(active, |button| button.primary())
+                                            .when(!active, |button| button.ghost())
+                                            .on_click(cx.listener(move |this, _, _, cx| {
+                                                this.selected_engine = engine;
+                                                cx.notify();
+                                            }))
+                                    })),
+                            )
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap_3()
+                                    .children(component_cards),
+                            )
+                            .child(self.preview(cx))
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .justify_between()
+                                    .text_xs()
+                                    .text_color(cx.theme().muted_foreground)
+                                    .child(format!("Selected: {}", component.kind))
+                                    .child("Powered by GPUI Kit · WebAssembly"),
+                            ),
+                    ),
             )
     }
 }
@@ -114,6 +456,7 @@ pub fn run() -> Result<(), JsValue> {
             .expect("Failed to load embedded fonts");
         gpui_kit::open_window(WindowOptions::default(), cx, |_, cx| {
             cx.new(|_| Gallery {
+                selected: 0,
                 selected_engine: "HTML",
             })
         })
