@@ -24,10 +24,8 @@ jobs:
         uses: dtolnay/rust-toolchain@nightly
         with:
           targets: wasm32-unknown-unknown
-      - name: Install wasm-bindgen
-        uses: jetli/wasm-bindgen@v0.2.130
-        with:
-          version: 0.2.130
+      - name: Install wasm-bindgen CLI
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
         with:
