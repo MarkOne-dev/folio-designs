@@ -1,0 +1,30 @@
+% latex/callouts/theorem-box/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Theorem & Proof Box Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{amssymb}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioThmLightBg}{HTML}{FFFFFF}\definecolor{FolioThmLightFg}{HTML}{18181B}\definecolor{FolioThmLightBd}{HTML}{D4D4D8}\definecolor{FolioThmLightAcc}{HTML}{111111}
+\definecolor{FolioThmDarkBg}{HTML}{1E1E2E}\definecolor{FolioThmDarkFg}{HTML}{CDD6F4}\definecolor{FolioThmDarkBd}{HTML}{313244}\definecolor{FolioThmDarkAcc}{HTML}{CBA6F7}
+
+% \begin{theorembox}[light|dark]{Theorem 3.1 (Convergence)} ... \end{theorembox}
+\NewDocumentEnvironment{theorembox}{O{light} m}{%
+  \def\tb@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tb@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=FolioThm\tb@t Bg,
+    colframe=FolioThm\tb@t Bd,
+    borderline west={2pt}{0pt}{FolioThm\tb@t Acc},
+    arc=0pt, boxrule=0.5pt,
+    left=12pt, right=12pt, top=8pt, bottom=8pt,
+    coltext=FolioThm\tb@t Fg,
+    fontupper=\small
+  ]
+  {\bfseries\color{FolioThm\tb@t Acc}#2.}\hspace{4pt}\itshape%
+}{%
+  \end{tcolorbox}
+}

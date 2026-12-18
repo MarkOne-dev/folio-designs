@@ -1,0 +1,25 @@
+% latex/metadata/meta-grid/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Metadata Grid Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioMgLightBg}{HTML}{FAFAFA}\definecolor{FolioMgLightHdr}{HTML}{F4F4F5}\definecolor{FolioMgLightFg}{HTML}{18181B}\definecolor{FolioMgLightMuted}{HTML}{71717A}\definecolor{FolioMgLightBd}{HTML}{E4E4E7}
+\definecolor{FolioMgDarkBg}{HTML}{1E1E2E}\definecolor{FolioMgDarkHdr}{HTML}{181825}\definecolor{FolioMgDarkFg}{HTML}{CDD6F4}\definecolor{FolioMgDarkMuted}{HTML}{A6ADC8}\definecolor{FolioMgDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\metapair}{O{light} m m}{%
+  \def\mg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\mg@t{Dark}\fi%
+  \begin{minipage}[t]{0.47\linewidth}
+    {\sffamily\tiny\bfseries\color{FolioMg\mg@t Muted}\MakeUppercase{#2}}\\[-1pt]
+    {\sffamily\footnotesize\bfseries\color{FolioMg\mg@t Fg}#3}
+  \end{minipage}%
+}
+
+\NewDocumentEnvironment{metagrid}{O{light} m}{%
+  \def\mg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\mg@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioMg\mg@t Bg, colframe=FolioMg\mg@t Bd, colbacktitle=FolioMg\mg@t Hdr, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=8pt, bottom=8pt, title={\sffamily\scriptsize\bfseries\color{FolioMg\mg@t Muted}\MakeUppercase{#2}}]
+}{%
+  \end{tcolorbox}
+}

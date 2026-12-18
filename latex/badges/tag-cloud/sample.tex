@@ -1,0 +1,23 @@
+% latex/badges/tag-cloud/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tagcloud}[light][Research Topics]
+  \tagchip[light]{Distributed Systems}[14]
+  \tagchip[light]{LaTeX}[9]
+  \tagchip[light]{Formal Methods}[6]
+  \tagchip[light]{Observability}[11]
+\end{tagcloud}
+
+\vspace{6pt}
+
+\begin{tagcloud}[dark][Research Topics]
+  \tagchip[dark]{Distributed Systems}[14]
+  \tagchip[dark]{LaTeX}[9]
+  \tagchip[dark]{Formal Methods}[6]
+  \tagchip[dark]{Observability}[11]
+\end{tagcloud}
+\end{document}

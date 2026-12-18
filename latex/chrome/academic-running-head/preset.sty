@@ -1,0 +1,21 @@
+% latex/chrome/academic-running-head/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Academic Running Head Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+
+\definecolor{FolioAcLightBg}{HTML}{FFFFFF}\definecolor{FolioAcLightFg}{HTML}{111111}\definecolor{FolioAcLightMuted}{HTML}{52525B}\definecolor{FolioAcLightRule}{HTML}{71717A}
+\definecolor{FolioAcDarkBg}{HTML}{1E1E2E}\definecolor{FolioAcDarkFg}{HTML}{CDD6F4}\definecolor{FolioAcDarkMuted}{HTML}{A6ADC8}\definecolor{FolioAcDarkRule}{HTML}{45475A}
+
+% \useacademicrunninghead[light|dark]{Short Paper Title}
+\NewDocumentCommand{\useacademicrunninghead}{O{light} m}{%
+  \def\ar@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ar@t{Dark}\fi%
+  \pagecolor{FolioAc\ar@t Bg}\color{FolioAc\ar@t Fg}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[L]{\footnotesize\itshape\color{FolioAc\ar@t Muted}\leftmark}%
+  \fancyhead[R]{\footnotesize\scshape\color{FolioAc\ar@t Fg}#2}%
+  \fancyfoot[C]{\small\color{FolioAc\ar@t Fg}\thepage}%
+}

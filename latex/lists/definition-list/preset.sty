@@ -1,0 +1,25 @@
+% latex/lists/definition-list/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Definition & Glossary List Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioDefLightBg}{HTML}{FFFFFF}\definecolor{FolioDefLightFg}{HTML}{111111}\definecolor{FolioDefLightMuted}{HTML}{52525B}\definecolor{FolioDefLightBd}{HTML}{D4D4D8}
+\definecolor{FolioDefDarkBg}{HTML}{1E1E2E}\definecolor{FolioDefDarkFg}{HTML}{CDD6F4}\definecolor{FolioDefDarkMuted}{HTML}{A6ADC8}\definecolor{FolioDefDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\defitem}{O{light} m m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \noindent\begin{tabular}{@{}p{3.2cm}@{\hspace{10pt}}p{\dimexpr\linewidth-3.5cm\relax}@{}}
+    \small\bfseries\color{FolioDef\df@t Fg}#2 & \small\color{FolioDef\df@t Muted}#3
+  \end{tabular}\par\vspace{4pt}%
+}
+
+\NewDocumentEnvironment{definitionlist}{O{light} m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioDef\df@t Bg, colframe=FolioDef\df@t Bd, arc=4pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=6pt]
+  {\footnotesize\bfseries\color{FolioDef\df@t Fg}\MakeUppercase{#2}}\par\vspace{2pt}\textcolor{FolioDef\df@t Fg}{\rule{\linewidth}{0.8pt}}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

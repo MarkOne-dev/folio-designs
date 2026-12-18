@@ -1,0 +1,27 @@
+% latex/layout/doc-header/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Document Header Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioDhLightBg}{HTML}{FAFAFA}\definecolor{FolioDhLightFg}{HTML}{111111}\definecolor{FolioDhLightMuted}{HTML}{52525B}\definecolor{FolioDhLightBd}{HTML}{E4E4E7}\definecolor{FolioDhLightAcc}{HTML}{111111}
+\definecolor{FolioDhDarkBg}{HTML}{1E1E2E}\definecolor{FolioDhDarkFg}{HTML}{CDD6F4}\definecolor{FolioDhDarkMuted}{HTML}{A6ADC8}\definecolor{FolioDhDarkBd}{HTML}{313244}\definecolor{FolioDhDarkAcc}{HTML}{89B4FA}
+
+% \docheader[light|dark]{Eyebrow}{Status}{Title}{Subtitle}{MetaLine}
+\NewDocumentCommand{\docheader}{O{light} m m m m m}{%
+  \def\dh@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\dh@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioDh\dh@t Bg, colframe=FolioDh\dh@t Bd,
+    borderline north={3pt}{0pt}{FolioDh\dh@t Acc},
+    arc=6pt, boxrule=0.6pt, left=14pt, right=14pt, top=12pt, bottom=10pt
+  ]
+    {\sffamily\scriptsize\bfseries\color{FolioDh\dh@t Acc}\MakeUppercase{#2}} \hfill {\sffamily\scriptsize\bfseries\color{FolioDh\dh@t Acc}\MakeUppercase{#3}}\\[4pt]
+    {\sffamily\Large\bfseries\color{FolioDh\dh@t Fg}#4}\\[3pt]
+    {\sffamily\small\color{FolioDh\dh@t Muted}#5}\\[6pt]
+    \textcolor{FolioDh\dh@t Bd}{\rule{\linewidth}{0.5pt}}\\[4pt]
+    {\sffamily\footnotesize\color{FolioDh\dh@t Muted}#6}
+  \end{tcolorbox}
+}

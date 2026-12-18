@@ -1,0 +1,1466 @@
+[
+  {
+    "id": "abstract-box",
+    "name": "Abstract Box",
+    "engine": "latex",
+    "category": "typography",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/typography/abstract-box/preset.sty",
+    "sample": "latex/typography/abstract-box/sample.tex",
+    "preview": "latex/typography/abstract-box/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "rule": "#111111",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "rule": "#45475A",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "academic-running-head",
+    "name": "Academic Running Head",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/academic-running-head/preset.sty",
+    "sample": "latex/chrome/academic-running-head/sample.tex",
+    "preview": "latex/chrome/academic-running-head/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#111111",
+        "rule": "#71717A"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "rule": "#45475A"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "academic-table",
+    "name": "Academic Table (Booktabs)",
+    "engine": "latex",
+    "category": "tables",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/tables/academic-table/preset.sty",
+    "sample": "latex/tables/academic-table/sample.tex",
+    "preview": "latex/tables/academic-table/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "rule": "#111111",
+        "mid": "#71717A"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "rule": "#CDD6F4",
+        "mid": "#45475A"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "api-endpoint",
+    "name": "API Endpoint",
+    "engine": "latex",
+    "category": "technical",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/technical/api-endpoint/preset.sty",
+    "sample": "latex/technical/api-endpoint/sample.tex",
+    "preview": "latex/technical/api-endpoint/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "header": "#FAFAFA",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "header": "#181825",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "architecture-flow",
+    "name": "Architecture Flow",
+    "engine": "latex",
+    "category": "technical",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/technical/architecture-flow/preset.sty",
+    "sample": "latex/technical/architecture-flow/sample.tex",
+    "preview": "latex/technical/architecture-flow/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "bar-chart",
+    "name": "Bar Chart",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/bar-chart/preset.sty",
+    "sample": "latex/charts/bar-chart/sample.tex",
+    "preview": "latex/charts/bar-chart/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "track": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#89B4FA",
+        "track": "#313244",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "bibliography-list",
+    "name": "Bibliography List",
+    "engine": "latex",
+    "category": "lists",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/lists/bibliography-list/preset.sty",
+    "sample": "latex/lists/bibliography-list/sample.tex",
+    "preview": "latex/lists/bibliography-list/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "callout-box",
+    "name": "Callout Box",
+    "engine": "latex",
+    "category": "callouts",
+    "style": "minimal",
+    "version": "1.1.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/callouts/callout-box/preset.sty",
+    "sample": "latex/callouts/callout-box/sample.tex",
+    "preview": "latex/callouts/callout-box/preview.png",
+    "tokens": {
+      "light": {
+        "bar": "#111111",
+        "bg": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bar": "#89B4FA",
+        "bg": "#1E1E2E",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "callout-figure",
+    "name": "Annotated Callout Figure",
+    "engine": "latex",
+    "category": "media",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/media/callout-figure/preset.sty",
+    "sample": "latex/media/callout-figure/sample.tex",
+    "preview": "latex/media/callout-figure/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "changelog-entry",
+    "name": "Revision History",
+    "engine": "latex",
+    "category": "process",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/process/changelog-entry/preset.sty",
+    "sample": "latex/process/changelog-entry/sample.tex",
+    "preview": "latex/process/changelog-entry/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "header": "#F4F4F5",
+        "accent": "#111111",
+        "border": "#D4D4D8",
+        "radius": "4pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "header": "#181825",
+        "accent": "#89B4FA",
+        "border": "#313244",
+        "radius": "4pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "checklist",
+    "name": "Checklist",
+    "engine": "latex",
+    "category": "lists",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/lists/checklist/preset.sty",
+    "sample": "latex/lists/checklist/sample.tex",
+    "preview": "latex/lists/checklist/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "done": "#0F766E",
+        "doing": "#B45309",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "done": "#A6E3A1",
+        "doing": "#F9E2AF",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "citation-block",
+    "name": "Citation Block (Harvard)",
+    "engine": "latex",
+    "category": "typography",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/typography/citation-block/preset.sty",
+    "sample": "latex/typography/citation-block/sample.tex",
+    "preview": "latex/typography/citation-block/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#A51C30",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#F38BA8",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "clean-footer",
+    "name": "Clean Footer",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/clean-footer/preset.sty",
+    "sample": "latex/chrome/clean-footer/sample.tex",
+    "preview": "latex/chrome/clean-footer/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "muted": "#71717A"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "muted": "#A6ADC8"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "code-block",
+    "name": "Code Block",
+    "engine": "latex",
+    "category": "code",
+    "style": "minimal",
+    "version": "1.1.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/code/code-block/preset.sty",
+    "sample": "latex/code/code-block/sample.tex",
+    "preview": "latex/code/code-block/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "header": "#F4F4F5",
+        "fg": "#18182B",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "header": "#181825",
+        "fg": "#CDD6F4",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "JetBrains Mono"
+  },
+  {
+    "id": "comparison-grid",
+    "name": "Comparison Grid",
+    "engine": "latex",
+    "category": "layout",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/layout/comparison-grid/preset.sty",
+    "sample": "latex/layout/comparison-grid/sample.tex",
+    "preview": "latex/layout/comparison-grid/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "positive": "#0F766E",
+        "negative": "#B91C1C",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "positive": "#A6E3A1",
+        "negative": "#F38BA8",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "corporate-chrome",
+    "name": "Corporate Header & Footer",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/corporate-chrome/preset.sty",
+    "sample": "latex/chrome/corporate-chrome/sample.tex",
+    "preview": "latex/chrome/corporate-chrome/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "border": "#D4D4D8"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#89B4FA",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "definition-list",
+    "name": "Definition & Glossary List",
+    "engine": "latex",
+    "category": "lists",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/lists/definition-list/preset.sty",
+    "sample": "latex/lists/definition-list/sample.tex",
+    "preview": "latex/lists/definition-list/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "diff-block",
+    "name": "Code Diff Block",
+    "engine": "latex",
+    "category": "code",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/code/diff-block/preset.sty",
+    "sample": "latex/code/diff-block/sample.tex",
+    "preview": "latex/code/diff-block/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "JetBrains Mono"
+  },
+  {
+    "id": "doc-header",
+    "name": "Document Header",
+    "engine": "latex",
+    "category": "layout",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/layout/doc-header/preset.sty",
+    "sample": "latex/layout/doc-header/sample.tex",
+    "preview": "latex/layout/doc-header/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "accent": "#111111",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#89B4FA",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "donut-chart",
+    "name": "Donut Chart",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/donut-chart/preset.sty",
+    "sample": "latex/charts/donut-chart/sample.tex",
+    "preview": "latex/charts/donut-chart/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "dropcap-lead",
+    "name": "Drop Cap Lead Paragraph",
+    "engine": "latex",
+    "category": "typography",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/typography/dropcap-lead/preset.sty",
+    "sample": "latex/typography/dropcap-lead/sample.tex",
+    "preview": "latex/typography/dropcap-lead/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "exec-summary",
+    "name": "Executive Summary",
+    "engine": "latex",
+    "category": "layout",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/layout/exec-summary/preset.sty",
+    "sample": "latex/layout/exec-summary/sample.tex",
+    "preview": "latex/layout/exec-summary/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "header": "#111111",
+        "accent": "#0F766E",
+        "border": "#D4D4D8",
+        "radius": "4pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "header": "#181825",
+        "accent": "#A6E3A1",
+        "border": "#313244",
+        "radius": "4pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "figure-frame",
+    "name": "Figure Frame",
+    "engine": "latex",
+    "category": "media",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/media/figure-frame/preset.sty",
+    "sample": "latex/media/figure-frame/sample.tex",
+    "preview": "latex/media/figure-frame/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "footer": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "footer": "#181825",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "footnote-aside",
+    "name": "Editorial Aside Note",
+    "engine": "latex",
+    "category": "typography",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/typography/footnote-aside/preset.sty",
+    "sample": "latex/typography/footnote-aside/sample.tex",
+    "preview": "latex/typography/footnote-aside/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "formula-box",
+    "name": "Formula Box",
+    "engine": "latex",
+    "category": "technical",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/technical/formula-box/preset.sty",
+    "sample": "latex/technical/formula-box/sample.tex",
+    "preview": "latex/technical/formula-box/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "border": "#D4D4D8",
+        "radius": "4pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "border": "#313244",
+        "radius": "4pt"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "frontmatter-chrome",
+    "name": "Frontmatter Roman Footer",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/frontmatter-chrome/preset.sty",
+    "sample": "latex/chrome/frontmatter-chrome/sample.tex",
+    "preview": "latex/chrome/frontmatter-chrome/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#111111",
+        "muted": "#52525B"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "muted": "#A6ADC8"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "gallery-grid",
+    "name": "Subfigure Gallery Grid",
+    "engine": "latex",
+    "category": "media",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/media/gallery-grid/preset.sty",
+    "sample": "latex/media/gallery-grid/sample.tex",
+    "preview": "latex/media/gallery-grid/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "heatmap-grid",
+    "name": "Heatmap Grid",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/heatmap-grid/preset.sty",
+    "sample": "latex/charts/heatmap-grid/sample.tex",
+    "preview": "latex/charts/heatmap-grid/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "high": "#111111",
+        "low": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "high": "#A6E3A1",
+        "low": "#181825",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "kpi-cards",
+    "name": "KPI Cards",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/kpi-cards/preset.sty",
+    "sample": "latex/charts/kpi-cards/sample.tex",
+    "preview": "latex/charts/kpi-cards/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#111111",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "letterhead-header",
+    "name": "Letterhead & Memo Header",
+    "engine": "latex",
+    "category": "layout",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/layout/letterhead-header/preset.sty",
+    "sample": "latex/layout/letterhead-header/sample.tex",
+    "preview": "latex/layout/letterhead-header/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "border": "#D4D4D8"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#89B4FA",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "meta-grid",
+    "name": "Metadata Grid",
+    "engine": "latex",
+    "category": "metadata",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/metadata/meta-grid/preset.sty",
+    "sample": "latex/metadata/meta-grid/sample.tex",
+    "preview": "latex/metadata/meta-grid/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "header": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "header": "#181825",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "minimal-page-chrome",
+    "name": "Minimal Page Header & Footer",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/minimal-page-chrome/preset.sty",
+    "sample": "latex/chrome/minimal-page-chrome/sample.tex",
+    "preview": "latex/chrome/minimal-page-chrome/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "rule": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "rule": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "minimal-table",
+    "name": "Minimal Table",
+    "engine": "latex",
+    "category": "tables",
+    "style": "minimal",
+    "version": "1.1.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/tables/minimal-table/preset.sty",
+    "sample": "latex/tables/minimal-table/sample.tex",
+    "preview": "latex/tables/minimal-table/preview.png",
+    "tokens": {
+      "light": {
+        "accent": "#111111",
+        "stripe": "#F4F4F5",
+        "border": "#D4D4D8",
+        "divider": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "accent": "#313244",
+        "stripe": "#181825",
+        "border": "#45475A",
+        "divider": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "numbered-section-header",
+    "name": "SOP & Numbered Section Header",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/numbered-section-header/preset.sty",
+    "sample": "latex/chrome/numbered-section-header/sample.tex",
+    "preview": "latex/chrome/numbered-section-header/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#F4F4F5",
+        "fg": "#111111",
+        "border": "#D4D4D8"
+      },
+      "dark": {
+        "bg": "#181825",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "pricing-table",
+    "name": "Pricing & Tier Table",
+    "engine": "latex",
+    "category": "tables",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/tables/pricing-table/preset.sty",
+    "sample": "latex/tables/pricing-table/sample.tex",
+    "preview": "latex/tables/pricing-table/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "priority-badge",
+    "name": "Priority & Severity Badge",
+    "engine": "latex",
+    "category": "badges",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/badges/priority-badge/preset.sty",
+    "sample": "latex/badges/priority-badge/sample.tex",
+    "preview": "latex/badges/priority-badge/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "progress-bar",
+    "name": "Progress Bar",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/progress-bar/preset.sty",
+    "sample": "latex/charts/progress-bar/sample.tex",
+    "preview": "latex/charts/progress-bar/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "track": "#F4F4F5",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "track": "#313244",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "quote-card",
+    "name": "Quote Card",
+    "engine": "latex",
+    "category": "typography",
+    "style": "minimal",
+    "version": "1.1.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/typography/quote-card/preset.sty",
+    "sample": "latex/typography/quote-card/sample.tex",
+    "preview": "latex/typography/quote-card/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FAFAFA",
+        "accent": "#111111",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#CBA6F7",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "risk-matrix",
+    "name": "Risk Assessment Matrix",
+    "engine": "latex",
+    "category": "tables",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/tables/risk-matrix/preset.sty",
+    "sample": "latex/tables/risk-matrix/sample.tex",
+    "preview": "latex/tables/risk-matrix/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "schema-card",
+    "name": "Data Schema Card",
+    "engine": "latex",
+    "category": "technical",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/technical/schema-card/preset.sty",
+    "sample": "latex/technical/schema-card/sample.tex",
+    "preview": "latex/technical/schema-card/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "signature-block",
+    "name": "Signature Block",
+    "engine": "latex",
+    "category": "metadata",
+    "style": "formal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/metadata/signature-block/preset.sty",
+    "sample": "latex/metadata/signature-block/sample.tex",
+    "preview": "latex/metadata/signature-block/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "line": "#71717A",
+        "border": "#D4D4D8",
+        "radius": "4pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "line": "#585B70",
+        "border": "#313244",
+        "radius": "4pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "sparkline",
+    "name": "Sparkline Card",
+    "engine": "latex",
+    "category": "charts",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/charts/sparkline/preset.sty",
+    "sample": "latex/charts/sparkline/sample.tex",
+    "preview": "latex/charts/sparkline/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#0F766E",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#A6E3A1",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "status-badge",
+    "name": "Status Badge & Kbd",
+    "engine": "latex",
+    "category": "badges",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/badges/status-badge/preset.sty",
+    "sample": "latex/badges/status-badge/sample.tex",
+    "preview": "latex/badges/status-badge/preview.png",
+    "tokens": {
+      "light": {
+        "neutral": "#F4F4F5",
+        "info": "#EFF6FF",
+        "success": "#F0FDF4",
+        "warn": "#FFFBEB",
+        "danger": "#FEF2F2",
+        "radius": "99pt"
+      },
+      "dark": {
+        "neutral": "#313244",
+        "info": "#1E293B",
+        "success": "#172A24",
+        "warn": "#2D2518",
+        "danger": "#2F1B24",
+        "radius": "99pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "step-list",
+    "name": "Step List",
+    "engine": "latex",
+    "category": "process",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/process/step-list/preset.sty",
+    "sample": "latex/process/step-list/sample.tex",
+    "preview": "latex/process/step-list/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#CBA6F7",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "tag-cloud",
+    "name": "Tag & Topic Cloud",
+    "engine": "latex",
+    "category": "badges",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/badges/tag-cloud/preset.sty",
+    "sample": "latex/badges/tag-cloud/sample.tex",
+    "preview": "latex/badges/tag-cloud/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Inter"
+  },
+  {
+    "id": "terminal-session",
+    "name": "Terminal Session Block",
+    "engine": "latex",
+    "category": "code",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/code/terminal-session/preset.sty",
+    "sample": "latex/code/terminal-session/sample.tex",
+    "preview": "latex/code/terminal-session/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#18181B",
+        "border": "#E4E4E7"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "JetBrains Mono"
+  },
+  {
+    "id": "theorem-box",
+    "name": "Theorem & Proof Box",
+    "engine": "latex",
+    "category": "callouts",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/callouts/theorem-box/preset.sty",
+    "sample": "latex/callouts/theorem-box/sample.tex",
+    "preview": "latex/callouts/theorem-box/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "border": "#D4D4D8"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#CBA6F7",
+        "border": "#313244"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "thesis-book-chrome",
+    "name": "Thesis Two-Sided Book Chrome",
+    "engine": "latex",
+    "category": "chrome",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/chrome/thesis-book-chrome/preset.sty",
+    "sample": "latex/chrome/thesis-book-chrome/sample.tex",
+    "preview": "latex/chrome/thesis-book-chrome/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "fg": "#111111",
+        "rule": "#71717A"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "fg": "#CDD6F4",
+        "rule": "#45475A"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "thesis-cover",
+    "name": "Thesis & Monograph Cover",
+    "engine": "latex",
+    "category": "layout",
+    "style": "academic",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/layout/thesis-cover/preset.sty",
+    "sample": "latex/layout/thesis-cover/sample.tex",
+    "preview": "latex/layout/thesis-cover/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#A51C30",
+        "border": "#D4D4D8"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#F38BA8",
+        "border": "#45475A"
+      }
+    },
+    "recommended_font": "Libertinus Serif"
+  },
+  {
+    "id": "timeline",
+    "name": "Timeline",
+    "engine": "latex",
+    "category": "process",
+    "style": "minimal",
+    "version": "1.0.0",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "preset": "latex/process/timeline/preset.sty",
+    "sample": "latex/process/timeline/sample.tex",
+    "preview": "latex/process/timeline/preview.png",
+    "tokens": {
+      "light": {
+        "bg": "#FFFFFF",
+        "accent": "#111111",
+        "done": "#0F766E",
+        "border": "#E4E4E7",
+        "radius": "6pt"
+      },
+      "dark": {
+        "bg": "#1E1E2E",
+        "accent": "#89B4FA",
+        "done": "#A6E3A1",
+        "border": "#313244",
+        "radius": "6pt"
+      }
+    },
+    "recommended_font": "Inter"
+  }
+]

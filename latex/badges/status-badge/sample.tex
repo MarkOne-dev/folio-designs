@@ -1,0 +1,30 @@
+% latex/badges/status-badge/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tcolorbox}[colback=white, colframe=black!15, arc=6pt, boxrule=0.6pt]
+  \statusbadge[light][neutral]{Draft} \hspace{4pt}
+  \statusbadge[light][info]{In Review} \hspace{4pt}
+  \statusbadge[light][success]{Approved} \hspace{4pt}
+  \statusbadge[light][warn]{Beta} \hspace{4pt}
+  \statusbadge[light][danger]{Deprecated} \hspace{4pt}
+  \statusbadge[light][accent]{v2.0}\\[6pt]
+  {\sffamily\small Press \kbd[light]{Ctrl} + \kbd[light]{K} to open the command palette.}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[colback=FolioBadgeDarkNeutralBg!60!black, colframe=FolioBadgeDarkNeutralBd, arc=6pt, boxrule=0.6pt]
+  \statusbadge[dark][neutral]{Draft} \hspace{4pt}
+  \statusbadge[dark][info]{In Review} \hspace{4pt}
+  \statusbadge[dark][success]{Approved} \hspace{4pt}
+  \statusbadge[dark][warn]{Beta} \hspace{4pt}
+  \statusbadge[dark][danger]{Deprecated} \hspace{4pt}
+  \statusbadge[dark][accent]{v2.0}\\[6pt]
+  {\sffamily\small\color{FolioBadgeDarkNeutralFg} Press \kbd[dark]{Ctrl} + \kbd[dark]{K} to open the command palette.}
+\end{tcolorbox}
+\end{document}

@@ -1,17 +1,5 @@
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# Editor files
-.idea/
-.vscode/
-*.swp
-
-# Build output
-dist/
-build/
-.tmp/
-target/
-web/dist/
-web/src/wasm/
 web/node_modules/
+web/dist/
+web/.astro/
+web/public/typst/
+web/public/latex/

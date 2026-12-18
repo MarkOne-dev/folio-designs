@@ -1,0 +1,29 @@
+% latex/layout/comparison-grid/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\noindent
+\begin{comparisoncol}[light][Pos]{Pros}
+  \item Zero runtime dependencies
+  \item Deterministic PDF output
+\end{comparisoncol}\hfill
+\begin{comparisoncol}[light][Neg]{Cons}
+  \item Requires LaTeX toolchain
+  \item Manual preview rebuild
+\end{comparisoncol}
+
+\vspace{8pt}
+
+\noindent
+\begin{comparisoncol}[dark][Pos]{Pros}
+  \item Zero runtime dependencies
+  \item Deterministic PDF output
+\end{comparisoncol}\hfill
+\begin{comparisoncol}[dark][Neg]{Cons}
+  \item Requires LaTeX toolchain
+  \item Manual preview rebuild
+\end{comparisoncol}
+\end{document}

@@ -1,0 +1,21 @@
+% latex/code/diff-block/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=8cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{diffblock}[light]{deploy/cache.yaml}
+  \diffctx[light]{cache:}
+  \diffdel[light]{  ttl\_seconds: 60}
+  \diffadd[light]{  ttl\_seconds: 300}
+  \diffctx[light]{  max\_entries: 10000}
+\end{diffblock}
+
+\begin{diffblock}[dark]{deploy/cache.yaml}
+  \diffctx[dark]{cache:}
+  \diffdel[dark]{  ttl\_seconds: 60}
+  \diffadd[dark]{  ttl\_seconds: 300}
+  \diffctx[dark]{  max\_entries: 10000}
+\end{diffblock}
+\end{document}

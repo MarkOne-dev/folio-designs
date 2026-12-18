@@ -1,0 +1,27 @@
+% latex/media/gallery-grid/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Subfigure Gallery Grid Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioGalLightBg}{HTML}{FFFFFF}\definecolor{FolioGalLightPanel}{HTML}{FAFAFA}\definecolor{FolioGalLightFg}{HTML}{18181B}\definecolor{FolioGalLightMuted}{HTML}{52525B}\definecolor{FolioGalLightBd}{HTML}{E4E4E7}
+\definecolor{FolioGalDarkBg}{HTML}{1E1E2E}\definecolor{FolioGalDarkPanel}{HTML}{181825}\definecolor{FolioGalDarkFg}{HTML}{CDD6F4}\definecolor{FolioGalDarkMuted}{HTML}{A6ADC8}\definecolor{FolioGalDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\gallerypanel}{O{light} m m}{%
+  \def\gl@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\gl@t{Dark}\fi%
+  \begin{tcolorbox}[width=0.31\linewidth, nobeforeafter, colback=FolioGal\gl@t Panel, colframe=FolioGal\gl@t Bd, arc=4pt, boxrule=0.5pt, left=6pt, right=6pt, top=6pt, bottom=6pt]
+    \centering #3\par\vspace{4pt}{\sffamily\scriptsize\bfseries\color{FolioGal\gl@t Muted}#2}
+  \end{tcolorbox}%
+}
+
+\NewDocumentEnvironment{gallerygrid}{O{light} m}{%
+  \def\gl@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\gl@t{Dark}\fi%
+  \def\gl@cap{#2}%
+  \begin{tcolorbox}[colback=FolioGal\gl@t Bg, colframe=FolioGal\gl@t Bd, arc=6pt, boxrule=0.6pt, left=8pt, right=8pt, top=8pt, bottom=6pt]
+}{%
+  \par\vspace{6pt}\textcolor{FolioGal\gl@t Bd}{\rule{\linewidth}{0.5pt}}\par\vspace{4pt}%
+  {\sffamily\footnotesize\color{FolioGal\gl@t Fg}\gl@cap}%
+  \end{tcolorbox}
+}

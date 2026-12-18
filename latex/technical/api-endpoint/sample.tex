@@ -1,0 +1,17 @@
+% latex/technical/api-endpoint/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{apiendpoint}[light]{POST}{/v1/documents/render}{Compiles a preset with custom tokens into a PDF artifact.}
+  \apiparam[light]{tenant\_id}{uuid *}{Target tenant identifier.}
+  \apiparam[light]{dry\_run}{bool}{Validate without persisting changes.}
+\end{apiendpoint}
+
+\begin{apiendpoint}[dark]{DELETE}{/v1/documents/cache}{Purges rendered artifacts for the specified tenant.}
+  \apiparam[dark]{tenant\_id}{uuid *}{Target tenant identifier.}
+  \apiparam[dark]{dry\_run}{bool}{Validate without persisting changes.}
+\end{apiendpoint}
+\end{document}

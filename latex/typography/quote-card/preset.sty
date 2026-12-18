@@ -1,0 +1,26 @@
+% latex/typography/quote-card/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Quote Card Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioQtLightBg}{HTML}{FAFAFA}\definecolor{FolioQtLightFg}{HTML}{18181B}\definecolor{FolioQtLightMuted}{HTML}{52525B}\definecolor{FolioQtLightBd}{HTML}{E4E4E7}\definecolor{FolioQtLightAcc}{HTML}{111111}
+\definecolor{FolioQtDarkBg}{HTML}{1E1E2E}\definecolor{FolioQtDarkFg}{HTML}{CDD6F4}\definecolor{FolioQtDarkMuted}{HTML}{A6ADC8}\definecolor{FolioQtDarkBd}{HTML}{313244}\definecolor{FolioQtDarkAcc}{HTML}{CBA6F7}
+
+% \begin{quotecard}[dark|light]{Author}{Source} ... \end{quotecard}
+\NewDocumentEnvironment{quotecard}{O{dark} m m}{%
+  \def\qt@t{Dark}\ifnum\pdfstrcmp{#1}{light}=0\def\qt@t{Light}\fi%
+  \def\qt@auth{#2}\def\qt@src{#3}%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioQt\qt@t Bg, colframe=FolioQt\qt@t Bd,
+    borderline west={3pt}{0pt}{FolioQt\qt@t Acc},
+    arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=9pt, bottom=9pt,
+    coltext=FolioQt\qt@t Fg, fontupper=\sffamily\small\itshape
+  ]
+}{%
+  \par\vspace{5pt}\normalfont{\sffamily\footnotesize\color{FolioQt\qt@t Muted}--- \textbf{\color{FolioQt\qt@t Acc}\qt@auth}, \textit{\qt@src}}%
+  \end{tcolorbox}
+}

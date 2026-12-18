@@ -1,0 +1,25 @@
+% latex/tables/risk-matrix/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Risk Assessment Matrix Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tabularx}
+\RequirePackage{xparse}
+
+\definecolor{FolioRmLightBg}{HTML}{FFFFFF}\definecolor{FolioRmLightHdr}{HTML}{F4F4F5}\definecolor{FolioRmLightFg}{HTML}{18181B}\definecolor{FolioRmLightMuted}{HTML}{52525B}\definecolor{FolioRmLightBd}{HTML}{D4D4D8}
+\definecolor{FolioRmDarkBg}{HTML}{1E1E2E}\definecolor{FolioRmDarkHdr}{HTML}{181825}\definecolor{FolioRmDarkFg}{HTML}{CDD6F4}\definecolor{FolioRmDarkMuted}{HTML}{A6ADC8}\definecolor{FolioRmDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\riskbadge}{m m}{%
+  \colorbox{#1}{\sffamily\tiny\bfseries\color{white}#2}%
+}
+
+\NewDocumentEnvironment{riskmatrix}{O{light} O{Risk Assessment Matrix} +b}{%
+  \def\rm@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\rm@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioRm\rm@t Bg, colframe=FolioRm\rm@t Bd, colbacktitle=FolioRm\rm@t Hdr, arc=4pt, boxrule=0.6pt, left=8pt, right=8pt, top=6pt, bottom=6pt, title={\sffamily\scriptsize\bfseries\color{FolioRm\rm@t Muted}\MakeUppercase{#2}}]
+  \sffamily\footnotesize\color{FolioRm\rm@t Fg}%
+  \begin{tabularx}{\linewidth}{@{}lXllr@{}}
+    \textbf{\color{FolioRm\rm@t Muted}ID} & \textbf{\color{FolioRm\rm@t Muted}Risk Factor} & \textbf{\color{FolioRm\rm@t Muted}Likelihood} & \textbf{\color{FolioRm\rm@t Muted}Impact} & \textbf{\color{FolioRm\rm@t Muted}Severity} \\ \hline
+    #3
+  \end{tabularx}\end{tcolorbox}
+}{}

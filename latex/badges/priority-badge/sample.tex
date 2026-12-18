@@ -1,0 +1,24 @@
+% latex/badges/priority-badge/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=5cm, margin=12pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tcolorbox}[colback=white, colframe=black!15, arc=6pt, boxrule=0.6pt]
+  \prioritybadge[light][P0]{P0 · Critical}\hspace{6pt}
+  \prioritybadge[light][P1]{P1 · High}\hspace{6pt}
+  \prioritybadge[light][P2]{P2 · Medium}\hspace{6pt}
+  \prioritybadge[light][P3]{P3 · Low}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[colback=FolioPrioDarkP3Bg!60!black, colframe=FolioPrioDarkP3Bd, arc=6pt, boxrule=0.6pt]
+  \prioritybadge[dark][P0]{P0 · Critical}\hspace{6pt}
+  \prioritybadge[dark][P1]{P1 · High}\hspace{6pt}
+  \prioritybadge[dark][P2]{P2 · Medium}\hspace{6pt}
+  \prioritybadge[dark][P3]{P3 · Low}
+\end{tcolorbox}
+\end{document}

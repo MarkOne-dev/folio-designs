@@ -1,0 +1,17 @@
+% latex/tables/pricing-table/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\noindent
+\pricingplan[light][normal]{Starter}{\$290}{/mo}{$\checkmark$ Up to 10 users\\$\checkmark$ Standard SLA}\hfill
+\pricingplan[light][featured]{Enterprise}{\$890}{/mo}{$\checkmark$ Unlimited users\\$\checkmark$ 99.99\% SLA + Audit}
+
+\vspace{8pt}
+
+\noindent
+\pricingplan[dark][normal]{Starter}{\$290}{/mo}{$\checkmark$ Up to 10 users\\$\checkmark$ Standard SLA}\hfill
+\pricingplan[dark][featured]{Enterprise}{\$890}{/mo}{$\checkmark$ Unlimited users\\$\checkmark$ 99.99\% SLA + Audit}
+\end{document}

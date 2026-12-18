@@ -1,0 +1,25 @@
+% latex/typography/citation-block/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Citation Block (Harvard) Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioCitLightBg}{HTML}{FFFFFF}\definecolor{FolioCitLightFg}{HTML}{18181B}\definecolor{FolioCitLightMuted}{HTML}{52525B}\definecolor{FolioCitLightBd}{HTML}{E4E4E7}\definecolor{FolioCitLightAcc}{HTML}{A51C30}
+\definecolor{FolioCitDarkBg}{HTML}{1E1E2E}\definecolor{FolioCitDarkFg}{HTML}{CDD6F4}\definecolor{FolioCitDarkMuted}{HTML}{A6ADC8}\definecolor{FolioCitDarkBd}{HTML}{313244}\definecolor{FolioCitDarkAcc}{HTML}{F38BA8}
+
+% \citationblock[light|dark]{Quote}{Reference}{DOI}
+\NewDocumentCommand{\citationblock}{O{light} m m m}{%
+  \def\ct@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ct@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioCit\ct@t Bg, colframe=FolioCit\ct@t Bd,
+    borderline west={2.5pt}{0pt}{FolioCit\ct@t Acc},
+    arc=0pt, boxrule=0.5pt, left=12pt, right=12pt, top=9pt, bottom=9pt
+  ]
+    {\scriptsize\bfseries\color{FolioCit\ct@t Acc}HARVARD CITATION}\\[4pt]
+    {\small\itshape\color{FolioCit\ct@t Fg}``#2''}\\[5pt]
+    \hangindent=12pt\hangafter=1{\footnotesize\color{FolioCit\ct@t Muted}#3 \textcolor{FolioCit\ct@t Acc}{#4}}
+  \end{tcolorbox}
+}

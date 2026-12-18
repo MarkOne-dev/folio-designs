@@ -1,0 +1,29 @@
+% latex/code/terminal-session/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Terminal Session Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioTermLightBg}{HTML}{FAFAFA}\definecolor{FolioTermLightHdr}{HTML}{F4F4F5}\definecolor{FolioTermLightFg}{HTML}{18181B}\definecolor{FolioTermLightMuted}{HTML}{71717A}\definecolor{FolioTermLightPrompt}{HTML}{0F766E}\definecolor{FolioTermLightBd}{HTML}{E4E4E7}
+\definecolor{FolioTermDarkBg}{HTML}{11111B}\definecolor{FolioTermDarkHdr}{HTML}{181825}\definecolor{FolioTermDarkFg}{HTML}{CDD6F4}\definecolor{FolioTermDarkMuted}{HTML}{A6ADC8}\definecolor{FolioTermDarkPrompt}{HTML}{A6E3A1}\definecolor{FolioTermDarkBd}{HTML}{313244}
+
+% \begin{terminalsession}[light|dark]{shell}{exit_code} ... \end{terminalsession}
+\NewDocumentEnvironment{terminalsession}{O{dark} m m}{%
+  \def\ts@t{Dark}\ifnum\pdfstrcmp{#1}{light}=0\def\ts@t{Light}\fi%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=FolioTerm\ts@t Bg,
+    colframe=FolioTerm\ts@t Bd,
+    colbacktitle=FolioTerm\ts@t Hdr,
+    arc=6pt, boxrule=0.6pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    coltext=FolioTerm\ts@t Fg,
+    fontupper=\ttfamily\footnotesize,
+    title={{\sffamily\scriptsize\bfseries\color{FolioTerm\ts@t Muted}\MakeUppercase{#2}}\hfill{\sffamily\scriptsize\bfseries\color{FolioTerm\ts@t Prompt}exit #3}}
+  ]
+}{%
+  \end{tcolorbox}
+}

@@ -1,0 +1,17 @@
+% latex/media/figure-frame/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{figureframe}[light]{Figure 1}{Request flow through the edge caching layer.}
+  \tikz{\node[draw, rounded corners=3pt, inner sep=5pt] (a) {Client}; \node[draw, rounded corners=3pt, inner sep=5pt, right=1cm of a] (b) {Gateway}; \draw[->] (a)--(b);}
+\end{figureframe}
+
+\begin{figureframe}[dark]{Figure 1}{Request flow through the edge caching layer.}
+  \tikz{\node[draw=FolioFigDarkFg, text=FolioFigDarkFg, rounded corners=3pt, inner sep=5pt] (a) {Client}; \node[draw=FolioFigDarkFg, text=FolioFigDarkFg, rounded corners=3pt, inner sep=5pt, right=1cm of a] (b) {Gateway}; \draw[->, FolioFigDarkFg] (a)--(b);}
+\end{figureframe}
+\end{document}

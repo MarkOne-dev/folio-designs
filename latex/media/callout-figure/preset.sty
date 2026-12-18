@@ -1,0 +1,25 @@
+% latex/media/callout-figure/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Annotated Callout Figure Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\definecolor{FolioCfLightBg}{HTML}{FFFFFF}\definecolor{FolioCfLightPanel}{HTML}{FAFAFA}\definecolor{FolioCfLightFg}{HTML}{18181B}\definecolor{FolioCfLightMuted}{HTML}{52525B}\definecolor{FolioCfLightBd}{HTML}{E4E4E7}\definecolor{FolioCfLightAcc}{HTML}{111111}
+\definecolor{FolioCfDarkBg}{HTML}{1E1E2E}\definecolor{FolioCfDarkPanel}{HTML}{181825}\definecolor{FolioCfDarkFg}{HTML}{CDD6F4}\definecolor{FolioCfDarkMuted}{HTML}{A6ADC8}\definecolor{FolioCfDarkBd}{HTML}{313244}\definecolor{FolioCfDarkAcc}{HTML}{89B4FA}
+
+\NewDocumentCommand{\figurenote}{O{light} m m m}{%
+  \def\fn@t{Light}\def\fn@btxt{white}%
+  \ifnum\pdfstrcmp{#1}{dark}=0\def\fn@t{Dark}\def\fn@btxt{black}\fi%
+  \noindent\tikz[baseline=-0.5ex]{\node[circle, fill=FolioCf\fn@t Acc, text=\fn@btxt, inner sep=1.5pt, font=\sffamily\tiny\bfseries] {#2};}\hspace{5pt}%
+  {\sffamily\footnotesize\textbf{\color{FolioCf\fn@t Fg}#3}: \color{FolioCf\fn@t Muted}#4}\par\vspace{4pt}%
+}
+
+\NewDocumentEnvironment{calloutfigure}{O{light} m}{%
+  \def\fn@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fn@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioCf\fn@t Bg, colframe=FolioCf\fn@t Bd, colbacktitle=FolioCf\fn@t Panel, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=6pt, title={\sffamily\footnotesize\bfseries\color{FolioCf\fn@t Fg}#2}]
+}{%
+  \end{tcolorbox}
+}

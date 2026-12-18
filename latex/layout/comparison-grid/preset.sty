@@ -1,0 +1,34 @@
+% latex/layout/comparison-grid/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Comparison Grid Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioCmpLightBg}{HTML}{FFFFFF}\definecolor{FolioCmpLightFg}{HTML}{18181B}\definecolor{FolioCmpLightBd}{HTML}{E4E4E7}
+\definecolor{FolioCmpLightPos}{HTML}{0F766E}\definecolor{FolioCmpLightPosBg}{HTML}{F0FDFA}
+\definecolor{FolioCmpLightNeg}{HTML}{B91C1C}\definecolor{FolioCmpLightNegBg}{HTML}{FEF2F2}
+
+\definecolor{FolioCmpDarkBg}{HTML}{1E1E2E}\definecolor{FolioCmpDarkFg}{HTML}{CDD6F4}\definecolor{FolioCmpDarkBd}{HTML}{313244}
+\definecolor{FolioCmpDarkPos}{HTML}{A6E3A1}\definecolor{FolioCmpDarkPosBg}{HTML}{172A24}
+\definecolor{FolioCmpDarkNeg}{HTML}{F38BA8}\definecolor{FolioCmpDarkNegBg}{HTML}{2F1B24}
+
+% \begin{comparisoncol}[light|dark][Pos|Neg]{Title} ... \end{comparisoncol}
+\NewDocumentEnvironment{comparisoncol}{O{light} O{Pos} m}{%
+  \def\cm@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\cm@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, width=0.485\linewidth, nobeforeafter,
+    colback=FolioCmp\cm@t Bg, colframe=FolioCmp\cm@t Bd,
+    colbacktitle=FolioCmp\cm@t #2Bg,
+    borderline north={1.5pt}{0pt}{FolioCmp\cm@t #2},
+    arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+    title={\sffamily\footnotesize\bfseries\color{FolioCmp\cm@t #2}\MakeUppercase{#3}},
+    coltext=FolioCmp\cm@t Fg, fontupper=\sffamily\footnotesize
+  ]
+  \begin{itemize}[leftmargin=12pt, itemsep=3pt, topsep=0pt]
+}{%
+  \end{itemize}\end{tcolorbox}
+}

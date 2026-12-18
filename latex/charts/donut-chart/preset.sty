@@ -1,0 +1,37 @@
+% latex/charts/donut-chart/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Donut Chart Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioDonLightBg}{HTML}{FFFFFF}\definecolor{FolioDonLightFg}{HTML}{18181B}\definecolor{FolioDonLightMuted}{HTML}{71717A}\definecolor{FolioDonLightBd}{HTML}{E4E4E7}
+\definecolor{FolioDonDarkBg}{HTML}{1E1E2E}\definecolor{FolioDonDarkFg}{HTML}{CDD6F4}\definecolor{FolioDonDarkMuted}{HTML}{A6ADC8}\definecolor{FolioDonDarkBd}{HTML}{313244}
+
+% \donutchart[light|dark]{Title}{CenterVal}{CenterLbl}{pct1/color1/lbl1, ...}
+\NewDocumentCommand{\donutchart}{O{light} m m m m}{%
+  \def\dn@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\dn@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioDon\dn@t Bg, colframe=FolioDon\dn@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
+    {\sffamily\small\bfseries\color{FolioDon\dn@t Fg}#2}\par\vspace{6pt}
+    \begin{minipage}[c]{2.8cm}
+      \centering
+      \begin{tikzpicture}
+        \def\startangle{90}
+        \foreach \pct/\col/\lbl in {#5} {
+          \pgfmathsetmacro{\endangle}{\startangle - 3.6*\pct}
+          \draw[\col, line width=10pt] (\startangle:1cm) arc (\startangle:\endangle:1cm);
+          \global\let\startangle\endangle
+        }
+        \node[align=center, font=\sffamily] at (0,0) {\bfseries\small\color{FolioDon\dn@t Fg}#3\\[-2pt]\tiny\color{FolioDon\dn@t Muted}#4};
+      \end{tikzpicture}
+    \end{minipage}\hspace{14pt}%
+    \begin{minipage}[c]{\dimexpr\linewidth-3.5cm\relax}
+      \foreach \pct/\col/\lbl in {#5} {
+        \noindent\tikz[baseline=-0.1ex]{\fill[\col, rounded corners=1.5pt] (0,0) rectangle (6pt,6pt);}\hspace{6pt}%
+        {\sffamily\footnotesize\color{FolioDon\dn@t Fg}\lbl}\hfill{\sffamily\footnotesize\bfseries\color{FolioDon\dn@t Muted}\pct\%}\par\vspace{3pt}%
+      }
+    \end{minipage}
+  \end{tcolorbox}
+}

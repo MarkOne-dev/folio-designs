@@ -1,14 +1,18 @@
 {
-  "name": "folio-designs-gpui-web",
-  "private": true,
+  "name": "folio-designs-web",
   "type": "module",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "sync-assets": "mkdir -p public && rm -rf public/typst public/latex && cp -r ../typst public/typst && cp -r ../latex public/latex",
+    "predev": "bun run sync-assets",
+    "prebuild": "bun run sync-assets",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "vite": "^6.0.0",
-    "vite-plugin-wasm": "^3.3.0"
+  "dependencies": {
+    "astro": "^5.0.0",
+    "shiki": "^3.23.0"
   }
 }

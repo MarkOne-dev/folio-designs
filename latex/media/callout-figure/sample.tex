@@ -1,0 +1,17 @@
+% latex/media/callout-figure/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{calloutfigure}[light]{Request Inspection Pipeline}
+  \figurenote[light]{1}{Ingress Router}{Terminates TLS and routes by tenant header.}
+  \figurenote[light]{2}{Policy Engine}{Evaluates RBAC rules in < 2ms.}
+\end{calloutfigure}
+
+\begin{calloutfigure}[dark]{Request Inspection Pipeline}
+  \figurenote[dark]{1}{Ingress Router}{Terminates TLS and routes by tenant header.}
+  \figurenote[dark]{2}{Policy Engine}{Evaluates RBAC rules in < 2ms.}
+\end{calloutfigure}
+\end{document}

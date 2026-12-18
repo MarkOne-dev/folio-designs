@@ -1,0 +1,21 @@
+% latex/tables/minimal-table/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{minimaltable}[light]{Xrr}
+  \rowcolor{FolioTblLightHdr}\textbf{\color{FolioTblLightHdrFg}Service} & \textbf{\color{FolioTblLightHdrFg}Status} & \textbf{\color{FolioTblLightHdrFg}Latency} \\
+  API Gateway & Active & 9 ms \\
+  Auth Service & Active & 14 ms \\
+  Event Queue & Beta & 22 ms \\
+\end{minimaltable}
+
+\begin{minimaltable}[dark]{Xrr}
+  \rowcolor{FolioTblDarkHdr}\textbf{\color{FolioTblDarkHdrFg}Service} & \textbf{\color{FolioTblDarkHdrFg}Status} & \textbf{\color{FolioTblDarkHdrFg}Latency} \\
+  API Gateway & Active & 9 ms \\
+  Auth Service & Active & 14 ms \\
+  Event Queue & Beta & 22 ms \\
+\end{minimaltable}
+\end{document}

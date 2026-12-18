@@ -1,0 +1,17 @@
+% latex/technical/schema-card/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{schemacard}[light]{public.accounts}
+  \texttt{\textbf{id}} \textcolor{FolioScLightAcc}{\scriptsize\textbf{PK}} & \texttt{\color{FolioScLightMuted}uuid} & \color{FolioScLightMuted}Immutable record identifier. \\
+  \texttt{\textbf{email}} \textcolor{FolioScLightAcc}{\scriptsize\textbf{UQ}} & \texttt{\color{FolioScLightMuted}varchar} & \color{FolioScLightMuted}Normalized lowercase address.
+\end{schemacard}
+
+\begin{schemacard}[dark]{public.accounts}
+  \texttt{\textbf{id}} \textcolor{FolioScDarkAcc}{\scriptsize\textbf{PK}} & \texttt{\color{FolioScDarkMuted}uuid} & \color{FolioScDarkMuted}Immutable record identifier. \\
+  \texttt{\textbf{email}} \textcolor{FolioScDarkAcc}{\scriptsize\textbf{UQ}} & \texttt{\color{FolioScDarkMuted}varchar} & \color{FolioScDarkMuted}Normalized lowercase address.
+\end{schemacard}
+\end{document}

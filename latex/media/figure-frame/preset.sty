@@ -1,0 +1,22 @@
+% latex/media/figure-frame/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Figure Frame Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioFigLightBg}{HTML}{FFFFFF}\definecolor{FolioFigLightFoot}{HTML}{F4F4F5}\definecolor{FolioFigLightFg}{HTML}{18181B}\definecolor{FolioFigLightMuted}{HTML}{52525B}\definecolor{FolioFigLightBd}{HTML}{E4E4E7}
+\definecolor{FolioFigDarkBg}{HTML}{1E1E2E}\definecolor{FolioFigDarkFoot}{HTML}{181825}\definecolor{FolioFigDarkFg}{HTML}{CDD6F4}\definecolor{FolioFigDarkMuted}{HTML}{A6ADC8}\definecolor{FolioFigDarkBd}{HTML}{313244}
+
+% \begin{figureframe}[light|dark]{Label}{Caption} ... \end{figureframe}
+\NewDocumentEnvironment{figureframe}{O{light} m m}{%
+  \def\fg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fg@t{Dark}\fi%
+  \def\fg@lbl{#2}\def\fg@cap{#3}%
+  \begin{tcolorbox}[colback=FolioFig\fg@t Bg, colframe=FolioFig\fg@t Bd, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=10pt, bottom=8pt]
+  \centering
+}{%
+  \par\vspace{8pt}\textcolor{FolioFig\fg@t Bd}{\rule{\linewidth}{0.5pt}}\par\vspace{4pt}%
+  \raggedright{\sffamily\footnotesize\textbf{\color{FolioFig\fg@t Fg}\fg@lbl:} \color{FolioFig\fg@t Muted}\fg@cap}%
+  \end{tcolorbox}
+}
