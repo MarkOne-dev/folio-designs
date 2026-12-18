@@ -1,0 +1,10 @@
+[workspace]
+members = ["web"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+gpui-kit = "1.0.0"
+log = "0.4"

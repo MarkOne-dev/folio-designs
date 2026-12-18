@@ -11,3 +11,7 @@ Thumbs.db
 dist/
 build/
 .tmp/
+target/
+web/dist/
+web/src/wasm/
+web/node_modules/
