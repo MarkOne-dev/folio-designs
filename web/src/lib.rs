@@ -20,7 +20,7 @@ struct ComponentEntry {
     description: &'static str,
 }
 
-const COMPONENTS: [ComponentEntry; 10] = [
+const COMPONENTS: [ComponentEntry; 11] = [
     ComponentEntry {
         name: "Cover",
         kind: "folio-cover",
@@ -40,6 +40,11 @@ const COMPONENTS: [ComponentEntry; 10] = [
         name: "Table of contents",
         kind: "folio-toc",
         description: "A clear map for long-form content.",
+    },
+    ComponentEntry {
+        name: "Section",
+        kind: "folio-section",
+        description: "A typographic anchor for document structure.",
     },
     ComponentEntry {
         name: "Callout",
@@ -129,7 +134,7 @@ impl Gallery {
             )
     }
 
-    fn component_preview(kind: &str, cx: &mut Context<Self>) -> AnyElement {
+    fn component_preview(kind: &str, engine: &str, cx: &mut Context<Self>) -> AnyElement {
         let accent = cx.theme().primary;
         let border = cx.theme().border;
         let muted = cx.theme().muted_foreground;
@@ -145,6 +150,7 @@ impl Gallery {
                 .child(Label::new("Folio Designs"))
                 .child(div().h_1().w_48().rounded_full().bg(accent))
                 .child(Label::new("Modern Report"))
+                .child(div().text_xs().text_color(accent).child(engine.to_string()))
                 .child(
                     div()
                         .text_sm()
@@ -164,7 +170,12 @@ impl Gallery {
                         .border_b_1()
                         .border_color(border)
                         .child(Label::new("Folio Designs"))
-                        .child(div().text_sm().text_color(accent).child("Modern Report")),
+                        .child(
+                            div()
+                                .text_sm()
+                                .text_color(accent)
+                                .child(format!("Modern Report · {engine}")),
+                        ),
                 )
                 .child(
                     div()
@@ -194,14 +205,14 @@ impl Gallery {
                                 .text_color(muted)
                                 .child("Documentation as code"),
                         )
-                        .child(Label::new("01")),
+                        .child(Label::new(format!("01 · {engine}"))),
                 )
                 .into_any_element(),
             "folio-toc" => div()
                 .v_flex()
                 .gap_3()
                 .flex_1()
-                .child(Label::new("Contents"))
+                .child(Label::new(format!("Contents · {engine}")))
                 .child(
                     div()
                         .h_flex()
@@ -230,6 +241,20 @@ impl Gallery {
                         .child(div().text_sm().text_color(muted).child("5")),
                 )
                 .into_any_element(),
+            "folio-section" => div()
+                .v_flex()
+                .gap_2()
+                .flex_1()
+                .child(div().text_xs().text_color(accent).child("SECTION"))
+                .child(Label::new("The case for designed documentation"))
+                .child(div().h_1().w_24().bg(accent))
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child(format!("Heading rhythm rendered by {engine}")),
+                )
+                .into_any_element(),
             "folio-callout" => div()
                 .v_flex()
                 .gap_2()
@@ -239,7 +264,7 @@ impl Gallery {
                 .border_l_4()
                 .border_color(accent)
                 .bg(cx.theme().accent)
-                .child(Label::new("About this preset"))
+                .child(Label::new(format!("About this preset · {engine}")))
                 .child(
                     div()
                         .text_sm()
@@ -261,7 +286,7 @@ impl Gallery {
                         .justify_between()
                         .p_2()
                         .bg(surface)
-                        .child(Label::new("Engine"))
+                        .child(Label::new(format!("{engine} output")))
                         .child(Label::new("Output"))
                         .child(Label::new("Status")),
                 )
@@ -272,8 +297,8 @@ impl Gallery {
                         .p_2()
                         .border_b_1()
                         .border_color(border)
-                        .child(Label::new("Typst"))
-                        .child(Label::new("PDF"))
+                        .child(Label::new(engine))
+                        .child(Label::new(if engine == "HTML" { "Web" } else { "PDF" }))
                         .child(div().text_sm().text_color(accent).child("Ready")),
                 )
                 .child(
@@ -281,22 +306,39 @@ impl Gallery {
                         .h_flex()
                         .justify_between()
                         .p_2()
-                        .child(Label::new("HTML"))
-                        .child(Label::new("Web"))
+                        .child(Label::new("Semantic"))
+                        .child(Label::new("Component"))
                         .child(div().text_sm().text_color(accent).child("Ready")),
                 )
                 .into_any_element(),
-            "folio-code-block" => div()
-                .v_flex()
-                .gap_3()
-                .flex_1()
-                .p_5()
-                .rounded_lg()
-                .bg(cx.theme().foreground)
-                .child(div().text_sm().text_color(accent).child("typst"))
-                .child(div().text_sm().child("#let hello = \\\"world\\\""))
-                .child(div().text_sm().text_color(muted).child("#text(hello)"))
-                .into_any_element(),
+            "folio-code-block" => {
+                let (language, first_line, second_line) = match engine {
+                    "Typst" => (
+                        "TYPST",
+                        "#let message = [A semantic message]",
+                        "#folio-callout(message)",
+                    ),
+                    "LaTeX" | "Tectonic" => (
+                        "LATEX",
+                        r"\begin{folioCallout}[info]{A semantic message}",
+                        r"\end{folioCallout}",
+                    ),
+                    "Quarto" => ("QUARTO", r#"::: {.callout kind="info"}"#, ":::"),
+                    "Pandoc" => ("PANDOC", r#"::: {.callout kind="info"}"#, ":::"),
+                    _ => ("HTML", r#"<folio-callout kind="info">"#, "</folio-callout>"),
+                };
+                div()
+                    .v_flex()
+                    .gap_3()
+                    .flex_1()
+                    .p_5()
+                    .rounded_lg()
+                    .bg(cx.theme().foreground)
+                    .child(div().text_sm().text_color(accent).child(language))
+                    .child(div().text_sm().child(first_line))
+                    .child(div().text_sm().text_color(muted).child(second_line))
+                    .into_any_element()
+            }
             "folio-quote" => {
                 div()
                     .v_flex()
@@ -336,7 +378,7 @@ impl Gallery {
                 .justify_center()
                 .gap_3()
                 .flex_1()
-                .child(Label::new("References"))
+                .child(Label::new(format!("References · {engine}")))
                 .child(
                     div()
                         .text_sm()
@@ -423,7 +465,11 @@ impl Gallery {
                                     .child(self.selected_engine),
                             ),
                     )
-                    .child(Self::component_preview(component.kind, cx))
+                    .child(Self::component_preview(
+                        component.kind,
+                        self.selected_engine,
+                        cx,
+                    ))
                     .child(
                         div()
                             .mt_auto()
@@ -443,7 +489,7 @@ impl Gallery {
 impl Render for Gallery {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let component = &COMPONENTS[self.selected];
-        let engines = ["HTML", "Typst", "LaTeX", "Quarto", "Pandoc"];
+        let engines = ["HTML", "Typst", "LaTeX", "Tectonic", "Quarto", "Pandoc"];
         let selected = self.selected;
         let mut component_cards = Vec::new();
         for index in 0..COMPONENTS.len() {
