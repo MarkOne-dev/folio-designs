@@ -1,6 +1,6 @@
 # Folio Designs
 
-Reusable, theme-aware (**Light** and **Dark**) document components for **Typst** and **LaTeX**, paired with a static **Astro** catalog gallery for GitHub Pages.
+Reusable, theme-aware (**Light** and **Dark**) document components for **Typst** and **LaTeX**, served with a static **Astro** catalog gallery on GitHub Pages.
 
 ## Catalog Overview
 
@@ -24,7 +24,6 @@ folio-designs/
 │       └── preview.png
 ├── latex/                  # 50 LaTeX components grouped by category
 │   ├── index.json
-│   ├── build-previews.sh
 │   └── <category>/<id>/
 │       ├── preset.sty
 │       ├── sample.tex
@@ -35,6 +34,39 @@ folio-designs/
     └── pages.yml           # Builds & deploys web/dist to GitHub Pages
 ```
 
+## Querying the Catalog Server
+
+### Public Endpoints (GitHub Pages)
+
+- **Typst index:** `https://markone-dev.github.io/folio-designs/typst/index.json`
+- **LaTeX index:** `https://markone-dev.github.io/folio-designs/latex/index.json`
+- **Preset / Preview assets:** `https://markone-dev.github.io/folio-designs/<preset|preview>`
+
+### Example Requests
+
+```bash
+# Fetch Typst catalog index
+curl -s https://markone-dev.github.io/folio-designs/typst/index.json | jq '.[0]'
+
+# Fetch LaTeX catalog index
+curl -s https://markone-dev.github.io/folio-designs/latex/index.json | jq '.[0]'
+
+# Fetch a specific preset file
+curl -s https://markone-dev.github.io/folio-designs/typst/callouts/callout-box/preset.typ
+```
+
+### Local Web Server
+
+```bash
+cd web
+bun install
+bun run dev
+```
+
+Once running on `http://localhost:4321`, the same endpoints are available locally:
+- `http://localhost:4321/typst/index.json`
+- `http://localhost:4321/latex/index.json`
+
 ## Folio Integration (Typst)
 
 Typst presets avoid overriding global `set page(...)` or `set text(font: ..., size: ...)` rules so they inherit project typography and margins from `style.typ`.
@@ -43,28 +75,8 @@ Typst presets avoid overriding global `set page(...)` or `set text(font: ..., si
 - Shared accent color can be provided via `state("folio-accent", none)` (or passed via `accent:`).
 - `recommended_font` is stored purely as informative metadata in `typst/index.json` and `latex/index.json`.
 
-## Local Development
-
-### Validate Catalog Indexes
+## Index Validation
 
 ```bash
 python3 validate-indexes.py
-```
-
-### Recompile Previews
-
-```bash
-# Typst
-for f in typst/*/*/sample.typ; do typst compile "$f" "${f%sample.typ}preview.png" --ppi 144; done
-
-# LaTeX (requires pdflatex + pdftoppm)
-./latex/build-previews.sh
-```
-
-### Run the Web Gallery
-
-```bash
-cd web
-bun install
-bun run dev
 ```
