@@ -26,7 +26,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "academic-running-head",
@@ -55,8 +56,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global",
-    "apply_fn": "apply-academic-running-head"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "academic-table",
@@ -85,8 +86,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global",
-    "apply_fn": "apply-academic-table"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "api-endpoint",
@@ -208,7 +209,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "callout-box",
@@ -239,7 +241,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "callout-figure",
@@ -334,7 +337,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "citation-block",
@@ -363,7 +367,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "clean-footer",
@@ -392,8 +397,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-clean-footer"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "code-block",
@@ -426,8 +431,8 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "global",
-    "apply_fn": "apply-code-block"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "comparison-grid",
@@ -460,7 +465,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "corporate-chrome",
@@ -489,8 +495,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-corporate-chrome"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "definition-list",
@@ -519,7 +525,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "diff-block",
@@ -548,7 +555,8 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "doc-header",
@@ -579,7 +587,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "donut-chart",
@@ -637,7 +646,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "exec-summary",
@@ -670,7 +680,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "figure-frame",
@@ -730,7 +741,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "formula-box",
@@ -788,8 +800,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global",
-    "apply_fn": "apply-frontmatter-chrome"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "gallery-grid",
@@ -911,7 +923,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "meta-grid",
@@ -971,8 +984,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-minimal-page-chrome"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "minimal-table",
@@ -1005,8 +1018,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-minimal-table"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "numbered-section-header",
@@ -1035,8 +1048,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-numbered-section-header"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "pricing-table",
@@ -1065,7 +1078,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "priority-badge",
@@ -1156,8 +1170,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "global",
-    "apply_fn": "apply-quote-card"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "risk-matrix",
@@ -1186,7 +1200,8 @@
       }
     },
     "recommended_font": "Inter",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "schema-card",
@@ -1401,7 +1416,8 @@
       }
     },
     "recommended_font": "JetBrains Mono",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "theorem-box",
@@ -1430,7 +1446,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "thesis-book-chrome",
@@ -1459,8 +1476,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "global",
-    "apply_fn": "apply-thesis-book-chrome"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "thesis-cover",
@@ -1489,7 +1506,8 @@
       }
     },
     "recommended_font": "Libertinus Serif",
-    "apply_mode": "component"
+    "apply_mode": "slot",
+    "apply_fn": "apply"
   },
   {
     "id": "timeline",

@@ -60,3 +60,19 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show raw.where(block: true): it => {
+    let parsed = it.text.split("\n").map(ln => {
+      if ln.starts-with("+") { ("add", ln.slice(1).trim(at: start)) }
+      else if ln.starts-with("-") { ("del", ln.slice(1).trim(at: start)) }
+      else { ("ctx", ln) }
+    })
+    diff-block(
+      theme: theme,
+      file-path: if it.lang != none { it.lang } else { "diff" },
+      lines: parsed,
+    )
+  }
+  body
+}

@@ -43,3 +43,13 @@
     ),
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show quote.where(block: true): it => citation-block(
+    theme: theme,
+    accent: accent,
+    quote-text: it.body,
+    reference: if it.attribution != none { it.attribution } else { "" },
+  )
+  body
+}

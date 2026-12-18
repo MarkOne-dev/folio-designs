@@ -71,3 +71,15 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#A6E3A1") } else { rgb("#0F766E") }
+  show heading.where(level: 1): it => block(
+    width: 100%,
+    inset: (bottom: 4pt),
+    stroke: (bottom: 1.5pt + c-accent),
+    text(weight: "bold", fill: c-accent, it.body),
+  )
+  body
+}

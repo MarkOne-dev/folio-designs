@@ -40,3 +40,15 @@
     ),
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#F38BA8") } else { rgb("#A51C30") }
+  set par(justify: true, leading: 0.68em)
+  show heading.where(level: 1): it => {
+    v(1.2em, weak: true)
+    text(weight: "bold", fill: c-accent, it)
+    v(0.5em, weak: true)
+  }
+  body
+}

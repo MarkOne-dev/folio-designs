@@ -72,3 +72,23 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-bg = if is-dark { rgb("#1E1E2E") } else { white }
+  let c-hdr = if is-dark { rgb("#181825") } else { rgb("#F4F4F5") }
+  let c-fg = if is-dark { rgb("#CDD6F4") } else { rgb("#18181B") }
+  let c-border = if is-dark { rgb("#313244") } else { rgb("#D4D4D8") }
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#89B4FA") } else { rgb("#111111") }
+
+  set table(
+    inset: (x: 9pt, y: 6pt),
+    stroke: (_, y) => if y == 0 { (bottom: 1.2pt + c-accent) } else { (bottom: 0.5pt + c-border) },
+    fill: (_, y) => if y == 0 { c-hdr } else { c-bg },
+  )
+  show table.cell: set text(fill: c-fg, size: 0.9em)
+  show table.cell.where(y: 0): set text(weight: "bold", fill: c-accent)
+  show table: it => block(width: 100%, radius: 4pt, clip: true, stroke: 0.6pt + c-border, it)
+
+  body
+}

@@ -69,3 +69,16 @@
     render-col(right-title, right-tone, right-items),
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#89B4FA") } else { rgb("#111111") }
+  let c-border = if is-dark { rgb("#313244") } else { rgb("#E4E4E7") }
+  show heading.where(level: 2): it => block(
+    width: 100%,
+    inset: (bottom: 3pt),
+    stroke: (bottom: 1pt + c-border),
+    text(weight: "semibold", fill: c-accent, it.body),
+  )
+  body
+}

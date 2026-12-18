@@ -76,3 +76,12 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show heading.where(level: 1): it => doc-header(
+    theme: theme,
+    accent: accent,
+    title: it.body,
+  )
+  body
+}

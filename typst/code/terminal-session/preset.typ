@@ -69,3 +69,12 @@
     },
   )
 }
+
+#let apply(theme: "dark", accent: auto, body) = {
+  show raw.where(block: true): it => terminal-session(
+    theme: theme,
+    shell: if it.lang != none { it.lang } else { "bash" },
+    command: it.text,
+  )
+  body
+}

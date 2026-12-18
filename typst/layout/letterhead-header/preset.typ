@@ -54,3 +54,12 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show heading.where(level: 1): it => letterhead-header(
+    theme: theme,
+    accent: accent,
+    organization: it.body,
+  )
+  body
+}
