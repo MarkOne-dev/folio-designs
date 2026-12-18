@@ -129,10 +129,239 @@ impl Gallery {
             )
     }
 
+    fn component_preview(kind: &str, cx: &mut Context<Self>) -> AnyElement {
+        let accent = cx.theme().primary;
+        let border = cx.theme().border;
+        let muted = cx.theme().muted_foreground;
+        let surface = cx.theme().secondary;
+
+        match kind {
+            "folio-cover" => div()
+                .v_flex()
+                .items_center()
+                .justify_center()
+                .gap_3()
+                .flex_1()
+                .child(Label::new("Folio Designs"))
+                .child(div().h_1().w_48().rounded_full().bg(accent))
+                .child(Label::new("Modern Report"))
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("A documentation-as-code preset"),
+                )
+                .into_any_element(),
+            "folio-header" => div()
+                .v_flex()
+                .gap_4()
+                .flex_1()
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .pb_3()
+                        .border_b_1()
+                        .border_color(border)
+                        .child(Label::new("Folio Designs"))
+                        .child(div().text_sm().text_color(accent).child("Modern Report")),
+                )
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("Technical documentation")
+                        .child("Chapter 01"),
+                )
+                .into_any_element(),
+            "folio-footer" => div()
+                .v_flex()
+                .justify_end()
+                .gap_4()
+                .flex_1()
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .pt_3()
+                        .border_t_1()
+                        .border_color(border)
+                        .child(
+                            div()
+                                .text_sm()
+                                .text_color(muted)
+                                .child("Documentation as code"),
+                        )
+                        .child(Label::new("01")),
+                )
+                .into_any_element(),
+            "folio-toc" => div()
+                .v_flex()
+                .gap_3()
+                .flex_1()
+                .child(Label::new("Contents"))
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .border_b_1()
+                        .border_color(border)
+                        .pb_2()
+                        .child(Label::new("01  Introduction"))
+                        .child(div().text_sm().text_color(muted).child("1")),
+                )
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .border_b_1()
+                        .border_color(border)
+                        .pb_2()
+                        .child(Label::new("02  Implementation"))
+                        .child(div().text_sm().text_color(muted).child("3")),
+                )
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .child(Label::new("03  References"))
+                        .child(div().text_sm().text_color(muted).child("5")),
+                )
+                .into_any_element(),
+            "folio-callout" => div()
+                .v_flex()
+                .gap_2()
+                .flex_1()
+                .p_5()
+                .rounded_lg()
+                .border_l_4()
+                .border_color(accent)
+                .bg(cx.theme().accent)
+                .child(Label::new("About this preset"))
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("Components are defined once and implemented per engine."),
+                )
+                .into_any_element(),
+            "folio-table" => div()
+                .v_flex()
+                .gap_2()
+                .flex_1()
+                .p_4()
+                .rounded_lg()
+                .border_1()
+                .border_color(border)
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .p_2()
+                        .bg(surface)
+                        .child(Label::new("Engine"))
+                        .child(Label::new("Output"))
+                        .child(Label::new("Status")),
+                )
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .p_2()
+                        .border_b_1()
+                        .border_color(border)
+                        .child(Label::new("Typst"))
+                        .child(Label::new("PDF"))
+                        .child(div().text_sm().text_color(accent).child("Ready")),
+                )
+                .child(
+                    div()
+                        .h_flex()
+                        .justify_between()
+                        .p_2()
+                        .child(Label::new("HTML"))
+                        .child(Label::new("Web"))
+                        .child(div().text_sm().text_color(accent).child("Ready")),
+                )
+                .into_any_element(),
+            "folio-code-block" => div()
+                .v_flex()
+                .gap_3()
+                .flex_1()
+                .p_5()
+                .rounded_lg()
+                .bg(cx.theme().foreground)
+                .child(div().text_sm().text_color(accent).child("typst"))
+                .child(div().text_sm().child("#let hello = \\\"world\\\""))
+                .child(div().text_sm().text_color(muted).child("#text(hello)"))
+                .into_any_element(),
+            "folio-quote" => {
+                div()
+                    .v_flex()
+                    .justify_center()
+                    .gap_3()
+                    .flex_1()
+                    .border_l_4()
+                    .border_color(border)
+                    .pl_5()
+                    .child(div().text_lg().child(
+                        "Good document design should be reusable, predictable, and readable.",
+                    ))
+                    .child(
+                        div()
+                            .text_sm()
+                            .text_color(muted)
+                            .child("— Folio principles"),
+                    )
+                    .into_any_element()
+            }
+            "folio-figure" => div()
+                .v_flex()
+                .justify_center()
+                .gap_3()
+                .flex_1()
+                .items_center()
+                .child(div().h_32().w_64().rounded_lg().bg(accent))
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("Figure 1. Component architecture"),
+                )
+                .into_any_element(),
+            "folio-bibliography" => div()
+                .v_flex()
+                .justify_center()
+                .gap_3()
+                .flex_1()
+                .child(Label::new("References"))
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("[1] Folio Design Principles · 2026"),
+                )
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("[2] Documentation Systems · 2025"),
+                )
+                .child(
+                    div()
+                        .text_sm()
+                        .text_color(muted)
+                        .child("[3] Typesetting for Teams · 2024"),
+                )
+                .into_any_element(),
+            _ => div().flex_1().into_any_element(),
+        }
+    }
+
     fn preview(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let component = &COMPONENTS[self.selected];
-        let accent = cx.theme().primary;
-        let surface = cx.theme().secondary;
         let border = cx.theme().border;
 
         div()
@@ -177,7 +406,7 @@ impl Gallery {
                     .flex_1()
                     .p_8()
                     .rounded_lg()
-                    .bg(surface)
+                    .bg(cx.theme().secondary)
                     .child(
                         div()
                             .h_flex()
@@ -194,35 +423,7 @@ impl Gallery {
                                     .child(self.selected_engine),
                             ),
                     )
-                    .child(
-                        div()
-                            .v_flex()
-                            .gap_3()
-                            .mt_6()
-                            .child(
-                                div()
-                                    .h_flex()
-                                    .gap_3()
-                                    .items_center()
-                                    .child(div().size_3().rounded_full().bg(accent))
-                                    .child(Label::new(component.name)),
-                            )
-                            .child(
-                                div()
-                                    .h_flex()
-                                    .gap_2()
-                                    .child(div().h_2().w_24().rounded_sm().bg(accent))
-                                    .child(div().h_2().w_40().rounded_sm().bg(border))
-                                    .child(div().h_2().w_16().rounded_sm().bg(border)),
-                            )
-                            .child(
-                                div()
-                                    .h_flex()
-                                    .gap_2()
-                                    .child(div().h_2().w_40().rounded_sm().bg(border))
-                                    .child(div().h_2().w_20().rounded_sm().bg(border)),
-                            ),
-                    )
+                    .child(Self::component_preview(component.kind, cx))
                     .child(
                         div()
                             .mt_auto()
