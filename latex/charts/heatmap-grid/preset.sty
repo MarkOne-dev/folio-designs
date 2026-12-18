@@ -1,0 +1,26 @@
+% latex/charts/heatmap-grid/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Heatmap Grid Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{colortbl}
+\RequirePackage{xparse}
+
+\definecolor{FolioHmLightBg}{HTML}{FFFFFF}\definecolor{FolioHmLightFg}{HTML}{18181B}\definecolor{FolioHmLightMuted}{HTML}{71717A}\definecolor{FolioHmLightBd}{HTML}{E4E4E7}
+\definecolor{FolioHmDarkBg}{HTML}{1E1E2E}\definecolor{FolioHmDarkFg}{HTML}{CDD6F4}\definecolor{FolioHmDarkMuted}{HTML}{A6ADC8}\definecolor{FolioHmDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\hmcell}{O{light} m}{%
+  \ifnum#2>74 \cellcolor{\ifnum\pdfstrcmp{#1}{dark}=0 teal!65!white\else black!85\fi}{\sffamily\scriptsize\bfseries\color{\ifnum\pdfstrcmp{#1}{dark}=0 black\else white\fi}#2}%
+  \else\ifnum#2>49 \cellcolor{\ifnum\pdfstrcmp{#1}{dark}=0 teal!40!black\else black!55\fi}{\sffamily\scriptsize\bfseries\color{white}#2}%
+  \else \cellcolor{\ifnum\pdfstrcmp{#1}{dark}=0 FolioHmDarkBd\else black!10\fi}{\sffamily\scriptsize\bfseries\color{\ifnum\pdfstrcmp{#1}{dark}=0 FolioHmDarkFg\else FolioHmLightFg\fi}#2}%
+  \fi\fi%
+}
+
+\NewDocumentEnvironment{heatmapgrid}{O{light} m}{%
+  \def\hm@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\hm@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioHm\hm@t Bg, colframe=FolioHm\hm@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
+  {\sffamily\small\bfseries\color{FolioHm\hm@t Fg}#2}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

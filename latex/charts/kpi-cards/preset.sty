@@ -1,0 +1,20 @@
+% latex/charts/kpi-cards/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 KPI Cards Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioKpiLightBg}{HTML}{FFFFFF}\definecolor{FolioKpiLightFg}{HTML}{111111}\definecolor{FolioKpiLightMuted}{HTML}{71717A}\definecolor{FolioKpiLightBd}{HTML}{E4E4E7}\definecolor{FolioKpiLightUp}{HTML}{15803D}
+\definecolor{FolioKpiDarkBg}{HTML}{1E1E2E}\definecolor{FolioKpiDarkFg}{HTML}{CDD6F4}\definecolor{FolioKpiDarkMuted}{HTML}{A6ADC8}\definecolor{FolioKpiDarkBd}{HTML}{313244}\definecolor{FolioKpiDarkUp}{HTML}{A6E3A1}
+
+% \kpicard[light|dark]{Label}{Value}{Delta}{Note}
+\NewDocumentCommand{\kpicard}{O{light} m m m m}{%
+  \def\kp@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\kp@t{Dark}\fi%
+  \begin{tcolorbox}[width=0.32\linewidth, nobeforeafter, colback=FolioKpi\kp@t Bg, colframe=FolioKpi\kp@t Bd, arc=6pt, boxrule=0.6pt, left=8pt, right=8pt, top=7pt, bottom=7pt]
+    {\sffamily\scriptsize\color{FolioKpi\kp@t Muted}#2}\\[3pt]
+    {\sffamily\large\bfseries\color{FolioKpi\kp@t Fg}#3} \hfill {\sffamily\scriptsize\bfseries\color{FolioKpi\kp@t Up}#4}\\[2pt]
+    {\sffamily\tiny\color{FolioKpi\kp@t Muted}#5}
+  \end{tcolorbox}%
+}

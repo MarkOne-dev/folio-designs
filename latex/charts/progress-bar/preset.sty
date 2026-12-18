@@ -1,0 +1,32 @@
+% latex/charts/progress-bar/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Progress Bar Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioProgLightBg}{HTML}{FFFFFF}\definecolor{FolioProgLightFg}{HTML}{18181B}\definecolor{FolioProgLightMuted}{HTML}{71717A}\definecolor{FolioProgLightTrack}{HTML}{F4F4F5}\definecolor{FolioProgLightBd}{HTML}{E4E4E7}
+\definecolor{FolioProgLightAcc}{HTML}{111111}\definecolor{FolioProgLightOk}{HTML}{0F766E}\definecolor{FolioProgLightWarn}{HTML}{B45309}
+
+\definecolor{FolioProgDarkBg}{HTML}{1E1E2E}\definecolor{FolioProgDarkFg}{HTML}{CDD6F4}\definecolor{FolioProgDarkMuted}{HTML}{A6ADC8}\definecolor{FolioProgDarkTrack}{HTML}{313244}\definecolor{FolioProgDarkBd}{HTML}{313244}
+\definecolor{FolioProgDarkAcc}{HTML}{89B4FA}\definecolor{FolioProgDarkOk}{HTML}{A6E3A1}\definecolor{FolioProgDarkWarn}{HTML}{F9E2AF}
+
+% \progressitem[light|dark][Acc|Ok|Warn]{Label}{Percent 0..100}
+\NewDocumentCommand{\progressitem}{O{light} O{Acc} m m}{%
+  \def\pg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\pg@t{Dark}\fi%
+  {\sffamily\footnotesize\color{FolioProg\pg@t Fg}#3 \hfill \textbf{\color{FolioProg\pg@t Muted}#4\%}}\par\vspace{2pt}%
+  \tikz{
+    \fill[FolioProg\pg@t Track, rounded corners=3pt] (0,0) rectangle (\linewidth, 6pt);
+    \fill[FolioProg\pg@t #2, rounded corners=3pt] (0,0) rectangle ({0.01*#4*\linewidth}, 6pt);
+  }\par\vspace{6pt}%
+}
+
+\NewDocumentEnvironment{progresslist}{O{light} m}{%
+  \def\pg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\pg@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioProg\pg@t Bg, colframe=FolioProg\pg@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=6pt]
+  {\sffamily\small\bfseries\color{FolioProg\pg@t Fg}#2}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

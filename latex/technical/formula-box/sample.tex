@@ -1,0 +1,15 @@
+% latex/technical/formula-box/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{formulabox}[light]{Reliability Function}{4.2}
+  \[ R(t) = \exp\left(-\int_0^t \lambda(\tau)\,d\tau\right) \]
+\end{formulabox}
+
+\begin{formulabox}[dark]{Reliability Function}{4.2}
+  \[ R(t) = \exp\left(-\int_0^t \lambda(\tau)\,d\tau\right) \]
+\end{formulabox}
+\end{document}

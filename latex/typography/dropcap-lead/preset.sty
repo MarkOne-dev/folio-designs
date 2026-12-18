@@ -1,0 +1,19 @@
+% latex/typography/dropcap-lead/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Drop Cap Lead Paragraph Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{lettrine}
+\RequirePackage{xparse}
+
+\definecolor{FolioDcLightBg}{HTML}{FFFFFF}\definecolor{FolioDcLightFg}{HTML}{18181B}\definecolor{FolioDcLightBd}{HTML}{E4E4E7}\definecolor{FolioDcLightAcc}{HTML}{A51C30}
+\definecolor{FolioDcDarkBg}{HTML}{1E1E2E}\definecolor{FolioDcDarkFg}{HTML}{CDD6F4}\definecolor{FolioDcDarkBd}{HTML}{313244}\definecolor{FolioDcDarkAcc}{HTML}{F38BA8}
+
+% \dropcaplead[light|dark]{Letter}{LeadIn}{Rest of paragraph}
+\NewDocumentCommand{\dropcaplead}{O{light} m m m}{%
+  \def\dc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\dc@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioDc\dc@t Bg, colframe=FolioDc\dc@t Bd, arc=0pt, boxrule=0.5pt, left=12pt, right=12pt, top=10pt, bottom=10pt, coltext=FolioDc\dc@t Fg]
+    \lettrine[lines=2, lhang=0.1]{\textcolor{FolioDc\dc@t Acc}{#2}}{#3} #4
+  \end{tcolorbox}
+}

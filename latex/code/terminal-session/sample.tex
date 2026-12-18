@@ -1,0 +1,17 @@
+% latex/code/terminal-session/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{terminalsession}[light]{zsh}{0}
+  \textcolor{FolioTermLightPrompt}{\textbf{\$}} typst compile thesis.typ thesis.pdf\\
+  \textcolor{FolioTermLightMuted}{Compiled thesis.typ -> thesis.pdf in 142ms}
+\end{terminalsession}
+
+\begin{terminalsession}[dark]{bash}{1}
+  \textcolor{FolioTermDarkPrompt}{\textbf{\$}} pytest tests/integration/ -q\\
+  \textcolor{FolioTermDarkMuted}{1 failed, 24 passed in 3.18s}
+\end{terminalsession}
+\end{document}

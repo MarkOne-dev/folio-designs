@@ -1,0 +1,19 @@
+% latex/charts/kpi-cards/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\noindent
+\kpicard[light]{Availability}{99.98\%}{+0.04\%}{Last 30 days}\hfill
+\kpicard[light]{P95 Latency}{18 ms}{-6 ms}{Edge gateway}\hfill
+\kpicard[light]{Throughput}{14.2k/s}{+8\%}{Peak load}
+
+\vspace{8pt}
+
+\noindent
+\kpicard[dark]{Availability}{99.98\%}{+0.04\%}{Last 30 days}\hfill
+\kpicard[dark]{P95 Latency}{18 ms}{-6 ms}{Edge gateway}\hfill
+\kpicard[dark]{Throughput}{14.2k/s}{+8\%}{Peak load}
+\end{document}

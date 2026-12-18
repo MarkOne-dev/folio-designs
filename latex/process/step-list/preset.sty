@@ -1,0 +1,28 @@
+% latex/process/step-list/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Step List Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\definecolor{FolioStLightBg}{HTML}{FFFFFF}\definecolor{FolioStLightFg}{HTML}{18181B}\definecolor{FolioStLightMuted}{HTML}{52525B}\definecolor{FolioStLightBd}{HTML}{E4E4E7}\definecolor{FolioStLightAcc}{HTML}{111111}
+\definecolor{FolioStDarkBg}{HTML}{1E1E2E}\definecolor{FolioStDarkFg}{HTML}{CDD6F4}\definecolor{FolioStDarkMuted}{HTML}{A6ADC8}\definecolor{FolioStDarkBd}{HTML}{313244}\definecolor{FolioStDarkAcc}{HTML}{CBA6F7}
+
+\NewDocumentCommand{\stepitem}{O{light} m m m}{%
+  \def\st@t{Light}\def\st@btxt{white}%
+  \ifnum\pdfstrcmp{#1}{dark}=0\def\st@t{Dark}\def\st@btxt{black}\fi%
+  \noindent\tikz[baseline=-0.4ex]{\node[circle, fill=FolioSt\st@t Acc, text=\st@btxt, inner sep=2pt, font=\sffamily\scriptsize\bfseries] {#2};}\hspace{8pt}%
+  \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+    {\sffamily\small\bfseries\color{FolioSt\st@t Fg}#3}\\
+    {\sffamily\footnotesize\color{FolioSt\st@t Muted}#4}
+  \end{minipage}\par\vspace{6pt}%
+}
+
+\NewDocumentEnvironment{steplist}{O{light}}{%
+  \def\st@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\st@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioSt\st@t Bg, colframe=FolioSt\st@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=4pt]
+}{%
+  \end{tcolorbox}
+}

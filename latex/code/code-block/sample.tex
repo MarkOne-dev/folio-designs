@@ -1,0 +1,23 @@
+% latex/code/code-block/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=9cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{codeblock}[light][go]
+package main
+import "fmt"
+func main() {
+    fmt.Println("light theme")
+}
+\end{codeblock}
+
+\begin{codeblock}[dark][go]
+package main
+import "fmt"
+func main() {
+    fmt.Println("catppuccin mocha")
+}
+\end{codeblock}
+\end{document}

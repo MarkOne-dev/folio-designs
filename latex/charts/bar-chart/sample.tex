@@ -1,0 +1,19 @@
+% latex/charts/bar-chart/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=9cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{barchart}[light]{Cache Hit Ratio by Service}
+  \barrow[light]{Auth Service}{92}{92\%}
+  \barrow[light]{API Gateway}{84}{84\%}
+  \barrow[light]{Search Index}{67}{67\%}
+\end{barchart}
+
+\begin{barchart}[dark]{Cache Hit Ratio by Service}
+  \barrow[dark]{Auth Service}{92}{92\%}
+  \barrow[dark]{API Gateway}{84}{84\%}
+  \barrow[dark]{Search Index}{67}{67\%}
+\end{barchart}
+\end{document}

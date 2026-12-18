@@ -1,0 +1,29 @@
+% latex/typography/abstract-box/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Abstract Box Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioAbsLightBg}{HTML}{FAFAFA}\definecolor{FolioAbsLightFg}{HTML}{18181B}\definecolor{FolioAbsLightMuted}{HTML}{52525B}\definecolor{FolioAbsLightRule}{HTML}{111111}\definecolor{FolioAbsLightBd}{HTML}{E4E4E7}
+\definecolor{FolioAbsDarkBg}{HTML}{1E1E2E}\definecolor{FolioAbsDarkFg}{HTML}{CDD6F4}\definecolor{FolioAbsDarkMuted}{HTML}{A6ADC8}\definecolor{FolioAbsDarkRule}{HTML}{45475A}\definecolor{FolioAbsDarkBd}{HTML}{313244}
+
+% \begin{abstractbox}[light|dark]{Keywords} ... \end{abstractbox}
+\NewDocumentEnvironment{abstractbox}{O{light} m}{%
+  \def\ab@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ab@t{Dark}\fi%
+  \def\ab@kw{#2}%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioAbs\ab@t Bg, colframe=FolioAbs\ab@t Bd,
+    borderline north={1.2pt}{0pt}{FolioAbs\ab@t Rule},
+    borderline south={1.2pt}{0pt}{FolioAbs\ab@t Rule},
+    arc=0pt, boxrule=0.5pt, left=14pt, right=14pt, top=10pt, bottom=10pt,
+    coltext=FolioAbs\ab@t Fg, fontupper=\small
+  ]
+  \centering{\footnotesize\bfseries\MakeUppercase{Abstract}}\par\vspace{5pt}\raggedright%
+}{%
+  \par\vspace{6pt}\textcolor{FolioAbs\ab@t Bd}{\rule{\linewidth}{0.5pt}}\par\vspace{4pt}%
+  {\footnotesize\color{FolioAbs\ab@t Muted}\textbf{\color{FolioAbs\ab@t Fg}Keywords:} \ab@kw}%
+  \end{tcolorbox}
+}

@@ -1,0 +1,25 @@
+% latex/charts/heatmap-grid/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=8cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{heatmapgrid}[light]{Regional Adoption Score (\%)}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{@{}lcccc@{}}
+    & \sffamily\scriptsize\bfseries Q1 & \sffamily\scriptsize\bfseries Q2 & \sffamily\scriptsize\bfseries Q3 & \sffamily\scriptsize\bfseries Q4 \\
+    \sffamily\footnotesize US-East & \hmcell[light]{92} & \hmcell[light]{85} & \hmcell[light]{78} & \hmcell[light]{95} \\
+    \sffamily\footnotesize EU-West & \hmcell[light]{64} & \hmcell[light]{72} & \hmcell[light]{88} & \hmcell[light]{81} \\
+  \end{tabular}
+\end{heatmapgrid}
+
+\begin{heatmapgrid}[dark]{Regional Adoption Score (\%)}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{@{}lcccc@{}}
+    & \sffamily\scriptsize\bfseries\color{FolioHmDarkMuted} Q1 & \sffamily\scriptsize\bfseries\color{FolioHmDarkMuted} Q2 & \sffamily\scriptsize\bfseries\color{FolioHmDarkMuted} Q3 & \sffamily\scriptsize\bfseries\color{FolioHmDarkMuted} Q4 \\
+    \sffamily\footnotesize\color{FolioHmDarkFg} US-East & \hmcell[dark]{92} & \hmcell[dark]{85} & \hmcell[dark]{78} & \hmcell[dark]{95} \\
+    \sffamily\footnotesize\color{FolioHmDarkFg} EU-West & \hmcell[dark]{64} & \hmcell[dark]{72} & \hmcell[dark]{88} & \hmcell[dark]{81} \\
+  \end{tabular}
+\end{heatmapgrid}
+\end{document}

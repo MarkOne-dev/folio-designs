@@ -1,0 +1,20 @@
+% latex/chrome/numbered-section-header/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Numbered Section SOP Header Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+
+\definecolor{FolioSopLightBg}{HTML}{F4F4F5}\definecolor{FolioSopLightFg}{HTML}{111111}\definecolor{FolioSopLightMuted}{HTML}{52525B}\definecolor{FolioSopLightBd}{HTML}{D4D4D8}
+\definecolor{FolioSopDarkBg}{HTML}{181825}\definecolor{FolioSopDarkFg}{HTML}{CDD6F4}\definecolor{FolioSopDarkMuted}{HTML}{A6ADC8}\definecolor{FolioSopDarkBd}{HTML}{313244}
+
+% \usesopheader[light|dark]{SOP-042}{Rev 2.1}
+\NewDocumentCommand{\usesopheader}{O{light} m m}{%
+  \def\sp@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\sp@t{Dark}\fi%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[L]{\ttfamily\footnotesize\bfseries\color{FolioSop\sp@t Fg}#2}%
+  \fancyhead[C]{\sffamily\footnotesize\color{FolioSop\sp@t Fg}\leftmark}%
+  \fancyhead[R]{\sffamily\footnotesize\color{FolioSop\sp@t Muted}#3}%
+}

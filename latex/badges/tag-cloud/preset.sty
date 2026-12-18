@@ -1,0 +1,47 @@
+% latex/badges/tag-cloud/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Tag Cloud Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioTagLightBg}{HTML}{FFFFFF}
+\definecolor{FolioTagLightChip}{HTML}{F4F4F5}
+\definecolor{FolioTagLightFg}{HTML}{18181B}
+\definecolor{FolioTagLightMuted}{HTML}{71717A}
+\definecolor{FolioTagLightBd}{HTML}{E4E4E7}
+
+\definecolor{FolioTagDarkBg}{HTML}{1E1E2E}
+\definecolor{FolioTagDarkChip}{HTML}{313244}
+\definecolor{FolioTagDarkFg}{HTML}{CDD6F4}
+\definecolor{FolioTagDarkMuted}{HTML}{A6ADC8}
+\definecolor{FolioTagDarkBd}{HTML}{45475A}
+
+\NewDocumentCommand{\tagchip}{O{light} m o}{%
+  \def\tc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tc@t{Dark}\fi%
+  \tikz[baseline=(c.base)]\node[
+    inner xsep=7pt, inner ysep=2.5pt,
+    rounded corners=7pt,
+    fill=FolioTag\tc@t Chip,
+    draw=FolioTag\tc@t Bd,
+    line width=0.5pt,
+    text=FolioTag\tc@t Fg,
+    font=\sffamily\footnotesize
+  ] (c) {#2\IfValueT{#3}{\hspace{4pt}\textcolor{FolioTag\tc@t Muted}{\textbf{#3}}}};%
+  \hspace{4pt}%
+}
+
+\NewDocumentEnvironment{tagcloud}{O{light} o}{%
+  \def\tc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tc@t{Dark}\fi%
+  \begin{tcolorbox}[
+    colback=FolioTag\tc@t Bg,
+    colframe=FolioTag\tc@t Bd,
+    arc=6pt, boxrule=0.6pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt
+  ]
+  \IfValueT{#2}{{\sffamily\scriptsize\bfseries\color{FolioTag\tc@t Muted}\MakeUppercase{#2}}\par\vspace{5pt}}%
+}{%
+  \end{tcolorbox}
+}

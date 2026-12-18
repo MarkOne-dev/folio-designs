@@ -1,0 +1,19 @@
+% latex/media/gallery-grid/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{gallerygrid}[light]{\textbf{Figure 3.} Visual comparison across compression stages.}
+  \gallerypanel[light]{(a) Baseline}{\textcolor{gray}{\rule{2.5cm}{18pt}}}\hfill
+  \gallerypanel[light]{(b) Quantized}{\textcolor{teal}{\rule{2.5cm}{18pt}}}\hfill
+  \gallerypanel[light]{(c) Distilled}{\textcolor{violet}{\rule{2.5cm}{18pt}}}
+\end{gallerygrid}
+
+\begin{gallerygrid}[dark]{\textbf{Figure 3.} Visual comparison across compression stages.}
+  \gallerypanel[dark]{(a) Baseline}{\textcolor{gray}{\rule{2.5cm}{18pt}}}\hfill
+  \gallerypanel[dark]{(b) Quantized}{\textcolor{teal}{\rule{2.5cm}{18pt}}}\hfill
+  \gallerypanel[dark]{(c) Distilled}{\textcolor{violet}{\rule{2.5cm}{18pt}}}
+\end{gallerygrid}
+\end{document}

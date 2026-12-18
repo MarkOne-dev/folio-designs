@@ -1,0 +1,43 @@
+% latex/code/code-block/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Code Block Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{listings}
+\RequirePackage{xparse}
+\tcbuselibrary{listings,skins}
+
+\definecolor{FolioCodeLightBg}{HTML}{FAFAFA}\definecolor{FolioCodeLightHdr}{HTML}{F4F4F5}\definecolor{FolioCodeLightFg}{HTML}{18182B}\definecolor{FolioCodeLightBd}{HTML}{E4E4E7}\definecolor{FolioCodeLightLang}{HTML}{52525B}
+\definecolor{FolioCodeDarkBg}{HTML}{1E1E2E}\definecolor{FolioCodeDarkHdr}{HTML}{181825}\definecolor{FolioCodeDarkFg}{HTML}{CDD6F4}\definecolor{FolioCodeDarkBd}{HTML}{313244}\definecolor{FolioCodeDarkLang}{HTML}{A6ADC8}
+
+\definecolor{FolioMacRed}{HTML}{F38BA8}
+\definecolor{FolioMacYellow}{HTML}{F9E2AF}
+\definecolor{FolioMacGreen}{HTML}{A6E3A1}
+
+\tcbset{
+  folio code light/.style={
+    colback=FolioCodeLightBg, colframe=FolioCodeLightBd, colbacktitle=FolioCodeLightHdr,
+    listing options={basicstyle=\ttfamily\footnotesize\color{FolioCodeLightFg}, breaklines=true, showstringspaces=false}
+  },
+  folio code dark/.style={
+    colback=FolioCodeDarkBg, colframe=FolioCodeDarkBd, colbacktitle=FolioCodeDarkHdr,
+    listing options={basicstyle=\ttfamily\footnotesize\color{FolioCodeDarkFg}, breaklines=true, showstringspaces=false}
+  }
+}
+
+\NewTCBListing{codeblock}{O{dark} O{TEXT}}{%
+  enhanced,
+  folio code #1,
+  arc=6pt, boxrule=0.6pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  title={%
+    \tikz[baseline=-0.5ex]{
+      \fill[FolioMacRed] (0,0) circle (3.5pt);
+      \fill[FolioMacYellow] (11pt,0) circle (3.5pt);
+      \fill[FolioMacGreen] (22pt,0) circle (3.5pt);
+    }\hfill{\sffamily\scriptsize\bfseries\color{FolioCodeDarkLang}\MakeUppercase{#2}}%
+  },
+  listing only
+}

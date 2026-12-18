@@ -1,0 +1,24 @@
+% latex/chrome/corporate-chrome/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Corporate Chrome Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{xparse}
+
+\definecolor{FolioCorpLightBg}{HTML}{FFFFFF}\definecolor{FolioCorpLightFg}{HTML}{18181B}\definecolor{FolioCorpLightMuted}{HTML}{52525B}\definecolor{FolioCorpLightAcc}{HTML}{111111}\definecolor{FolioCorpLightBd}{HTML}{D4D4D8}
+\definecolor{FolioCorpDarkBg}{HTML}{1E1E2E}\definecolor{FolioCorpDarkFg}{HTML}{CDD6F4}\definecolor{FolioCorpDarkMuted}{HTML}{A6ADC8}\definecolor{FolioCorpDarkAcc}{HTML}{89B4FA}\definecolor{FolioCorpDarkBd}{HTML}{313244}
+
+% \usecorporatechrome[light|dark]{Org}{Classification}{DocID}{Legal}
+\NewDocumentCommand{\usecorporatechrome}{O{light} m m m m}{%
+  \def\cc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\cc@t{Dark}\fi%
+  \pagecolor{FolioCorp\cc@t Bg}\color{FolioCorp\cc@t Fg}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{1.2pt}\renewcommand{\footrulewidth}{0.5pt}%
+  \fancyhead[L]{\sffamily\footnotesize\bfseries\color{FolioCorp\cc@t Acc}\MakeUppercase{#2}}%
+  \fancyhead[R]{\sffamily\scriptsize\bfseries\color{FolioCorp\cc@t Muted}\MakeUppercase{#3}}%
+  \fancyfoot[L]{\sffamily\scriptsize\color{FolioCorp\cc@t Muted}#4}%
+  \fancyfoot[C]{\sffamily\scriptsize\color{FolioCorp\cc@t Muted}#5}%
+  \fancyfoot[R]{\sffamily\scriptsize\bfseries\color{FolioCorp\cc@t Fg}Page \thepage\ of \pageref{LastPage}}%
+}

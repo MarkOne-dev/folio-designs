@@ -1,0 +1,19 @@
+% latex/chrome/frontmatter-chrome/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Frontmatter Roman Footer Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+
+\definecolor{FolioFmLightBg}{HTML}{FFFFFF}\definecolor{FolioFmLightFg}{HTML}{111111}\definecolor{FolioFmLightMuted}{HTML}{52525B}
+\definecolor{FolioFmDarkBg}{HTML}{1E1E2E}\definecolor{FolioFmDarkFg}{HTML}{CDD6F4}\definecolor{FolioFmDarkMuted}{HTML}{A6ADC8}
+
+\NewDocumentCommand{\usefrontmatterchrome}{O{light}}{%
+  \def\fm@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fm@t{Dark}\fi%
+  \pagecolor{FolioFm\fm@t Bg}\color{FolioFm\fm@t Fg}%
+  \pagenumbering{Roman}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{FolioFm\fm@t Fg}\thepage}%
+}

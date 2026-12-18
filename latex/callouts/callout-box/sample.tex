@@ -1,0 +1,23 @@
+% latex/callouts/callout-box/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=9cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{calloutbox}[light][Note]{Architecture}
+  The catalog is resolved from \texttt{index.json} without touching the core engine.
+\end{calloutbox}
+
+\begin{calloutbox}[light][Warn]{Warning}
+  Verify cache headers before forcing a full refresh.
+\end{calloutbox}
+
+\begin{calloutbox}[dark][Tip]{Dark Mode}
+  All presets adapt their contrast tokens for dark-themed documents.
+\end{calloutbox}
+
+\begin{calloutbox}[dark][Danger]{Critical}
+  Never commit production credentials to version control.
+\end{calloutbox}
+\end{document}

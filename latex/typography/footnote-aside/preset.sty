@@ -1,0 +1,26 @@
+% latex/typography/footnote-aside/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Editorial Aside Note Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioFnLightBg}{HTML}{FAFAFA}\definecolor{FolioFnLightTitle}{HTML}{111111}\definecolor{FolioFnLightFg}{HTML}{52525B}\definecolor{FolioFnLightBd}{HTML}{D4D4D8}
+\definecolor{FolioFnDarkBg}{HTML}{181825}\definecolor{FolioFnDarkTitle}{HTML}{CDD6F4}\definecolor{FolioFnDarkFg}{HTML}{A6ADC8}\definecolor{FolioFnDarkBd}{HTML}{313244}
+
+% \begin{footnoteaside}[light|dark]{Label} ... \end{footnoteaside}
+\NewDocumentEnvironment{footnoteaside}{O{light} m}{%
+  \def\fn@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fn@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioFn\fn@t Bg, colframe=FolioFn\fn@t Bd,
+    borderline north={0.8pt}{0pt}{FolioFn\fn@t Bd},
+    borderline south={0.8pt}{0pt}{FolioFn\fn@t Bd},
+    arc=0pt, boxrule=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt,
+    coltext=FolioFn\fn@t Fg, fontupper=\footnotesize\itshape
+  ]
+  \normalfont{\footnotesize\bfseries\color{FolioFn\fn@t Title}#2}\hspace{10pt}\itshape%
+}{%
+  \end{tcolorbox}
+}

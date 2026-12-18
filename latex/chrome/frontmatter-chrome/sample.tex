@@ -1,0 +1,18 @@
+% latex/chrome/frontmatter-chrome/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=5cm, margin=12pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tcolorbox}[colback=FolioFmLightBg, colframe=black!15, arc=0pt, boxrule=0.6pt]
+  {\footnotesize\color{FolioFmLightMuted}Front-matter layout with suppressed header and centered Roman numerals.}\\[8pt]
+  \centering{\small\color{FolioFmLightFg}III}\\{\scriptsize\itshape\color{FolioFmLightMuted}Preliminary Pages}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=FolioFmDarkBg, colframe=black!50, arc=0pt, boxrule=0.6pt]
+  {\footnotesize\color{FolioFmDarkMuted}Front-matter layout with suppressed header and centered Roman numerals.}\\[8pt]
+  \centering{\small\color{FolioFmDarkFg}IV}\\{\scriptsize\itshape\color{FolioFmDarkMuted}Preliminary Pages}
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,17 @@
+% latex/lists/definition-list/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{definitionlist}[light]{Nomenclature \& Glossary}
+  \defitem[light]{Linearizability}{Strongest single-object consistency model ensuring real-time ordering.}
+  \defitem[light]{Quorum}{Minimum number of replicas required to commit a state transition.}
+\end{definitionlist}
+
+\begin{definitionlist}[dark]{Nomenclature \& Glossary}
+  \defitem[dark]{Linearizability}{Strongest single-object consistency model ensuring real-time ordering.}
+  \defitem[dark]{Quorum}{Minimum number of replicas required to commit a state transition.}
+\end{definitionlist}
+\end{document}

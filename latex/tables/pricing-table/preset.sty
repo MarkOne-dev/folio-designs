@@ -1,0 +1,30 @@
+% latex/tables/pricing-table/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Pricing & Tier Table Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{amssymb}
+\RequirePackage{xparse}
+
+\definecolor{FolioPrLightBg}{HTML}{FFFFFF}\definecolor{FolioPrLightFeat}{HTML}{FAFAFA}\definecolor{FolioPrLightFg}{HTML}{111111}\definecolor{FolioPrLightMuted}{HTML}{52525B}\definecolor{FolioPrLightBd}{HTML}{D4D4D8}\definecolor{FolioPrLightAcc}{HTML}{111111}
+\definecolor{FolioPrDarkBg}{HTML}{1E1E2E}\definecolor{FolioPrDarkFeat}{HTML}{181825}\definecolor{FolioPrDarkFg}{HTML}{CDD6F4}\definecolor{FolioPrDarkMuted}{HTML}{A6ADC8}\definecolor{FolioPrDarkBd}{HTML}{313244}\definecolor{FolioPrDarkAcc}{HTML}{89B4FA}
+
+% \pricingplan[light|dark][normal|featured]{Name}{Price}{Period}{Features}
+\NewDocumentCommand{\pricingplan}{O{light} O{normal} m m m m}{%
+  \def\pr@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\pr@t{Dark}\fi%
+  \def\pr@bg{FolioPr\pr@t Bg}\def\pr@bd{FolioPr\pr@t Bd}\def\pr@rule{0.6pt}\def\pr@titlecol{FolioPr\pr@t Fg}%
+  \ifnum\pdfstrcmp{#2}{featured}=0%
+    \def\pr@bg{FolioPr\pr@t Feat}\def\pr@bd{FolioPr\pr@t Acc}\def\pr@rule{1.4pt}\def\pr@titlecol{FolioPr\pr@t Acc}%
+  \fi%
+  \begin{tcolorbox}[
+    width=0.485\linewidth, nobeforeafter,
+    colback=\pr@bg, colframe=\pr@bd, boxrule=\pr@rule,
+    arc=6pt, left=10pt, right=10pt, top=10pt, bottom=10pt
+  ]
+    {\sffamily\small\bfseries\color{\pr@titlecol}#3}\\[4pt]
+    {\sffamily\Large\bfseries\color{FolioPr\pr@t Fg}#4} {\sffamily\footnotesize\color{FolioPr\pr@t Muted}#5}\\[6pt]
+    \textcolor{FolioPr\pr@t Bd}{\rule{\linewidth}{0.5pt}}\\[6pt]
+    {\sffamily\footnotesize\color{FolioPr\pr@t Muted}#6}
+  \end{tcolorbox}%
+}

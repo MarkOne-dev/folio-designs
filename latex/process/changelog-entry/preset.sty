@@ -1,0 +1,21 @@
+% latex/process/changelog-entry/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Revision History Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tabularx}
+\RequirePackage{xparse}
+
+\definecolor{FolioClLightBg}{HTML}{FFFFFF}\definecolor{FolioClLightHdr}{HTML}{F4F4F5}\definecolor{FolioClLightFg}{HTML}{18181B}\definecolor{FolioClLightMuted}{HTML}{52525B}\definecolor{FolioClLightBd}{HTML}{D4D4D8}\definecolor{FolioClLightAcc}{HTML}{111111}
+\definecolor{FolioClDarkBg}{HTML}{1E1E2E}\definecolor{FolioClDarkHdr}{HTML}{181825}\definecolor{FolioClDarkFg}{HTML}{CDD6F4}\definecolor{FolioClDarkMuted}{HTML}{A6ADC8}\definecolor{FolioClDarkBd}{HTML}{313244}\definecolor{FolioClDarkAcc}{HTML}{89B4FA}
+
+\NewDocumentEnvironment{changelog}{O{light} O{Document Revision History} +b}{%
+  \def\cl@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\cl@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioCl\cl@t Bg, colframe=FolioCl\cl@t Bd, colbacktitle=FolioCl\cl@t Hdr, arc=4pt, boxrule=0.6pt, left=8pt, right=8pt, top=6pt, bottom=6pt, title={\sffamily\scriptsize\bfseries\color{FolioCl\cl@t Muted}\MakeUppercase{#2}}]
+  \sffamily\footnotesize\color{FolioCl\cl@t Fg}%
+  \begin{tabularx}{\linewidth}{@{}llX@{}}
+    \textbf{\color{FolioCl\cl@t Muted}Version} & \textbf{\color{FolioCl\cl@t Muted}Date} & \textbf{\color{FolioCl\cl@t Muted}Summary} \\ \hline
+    #3
+  \end{tabularx}\end{tcolorbox}
+}{}

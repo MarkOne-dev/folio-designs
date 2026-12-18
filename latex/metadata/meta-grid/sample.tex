@@ -1,0 +1,17 @@
+% latex/metadata/meta-grid/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{metagrid}[light]{Document Properties}
+  \metapair[light]{Owner}{Core Infrastructure}\hfill\metapair[light]{Reviewers}{Security, SRE}\\[6pt]
+  \metapair[light]{Classification}{Internal}\hfill\metapair[light]{Target Release}{Q1 2027}
+\end{metagrid}
+
+\begin{metagrid}[dark]{Document Properties}
+  \metapair[dark]{Owner}{Core Infrastructure}\hfill\metapair[dark]{Reviewers}{Security, SRE}\\[6pt]
+  \metapair[dark]{Classification}{Internal}\hfill\metapair[dark]{Target Release}{Q1 2027}
+\end{metagrid}
+\end{document}

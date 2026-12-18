@@ -1,0 +1,22 @@
+% latex/chrome/thesis-book-chrome/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Thesis Two-Sided Book Chrome Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+
+\definecolor{FolioBkLightBg}{HTML}{FFFFFF}\definecolor{FolioBkLightFg}{HTML}{111111}\definecolor{FolioBkLightMuted}{HTML}{52525B}\definecolor{FolioBkLightRule}{HTML}{71717A}
+\definecolor{FolioBkDarkBg}{HTML}{1E1E2E}\definecolor{FolioBkDarkFg}{HTML}{CDD6F4}\definecolor{FolioBkDarkMuted}{HTML}{A6ADC8}\definecolor{FolioBkDarkRule}{HTML}{45475A}
+
+% \usethesisbookchrome[light|dark]{Thesis Title} (designed for twoside documents)
+\NewDocumentCommand{\usethesisbookchrome}{O{light} m}{%
+  \def\bk@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\bk@t{Dark}\fi%
+  \pagecolor{FolioBk\bk@t Bg}\color{FolioBk\bk@t Fg}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[LE]{\footnotesize\bfseries\color{FolioBk\bk@t Fg}\thepage}%
+  \fancyhead[RE]{\footnotesize\itshape\color{FolioBk\bk@t Muted}#2}%
+  \fancyhead[LO]{\footnotesize\itshape\color{FolioBk\bk@t Muted}\leftmark}%
+  \fancyhead[RO]{\footnotesize\bfseries\color{FolioBk\bk@t Fg}\thepage}%
+}

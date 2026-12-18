@@ -1,0 +1,25 @@
+% latex/process/timeline/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Timeline Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\definecolor{FolioTlLightBg}{HTML}{FFFFFF}\definecolor{FolioTlLightFg}{HTML}{18181B}\definecolor{FolioTlLightMuted}{HTML}{71717A}\definecolor{FolioTlLightBd}{HTML}{E4E4E7}\definecolor{FolioTlLightAcc}{HTML}{0F766E}
+\definecolor{FolioTlDarkBg}{HTML}{1E1E2E}\definecolor{FolioTlDarkFg}{HTML}{CDD6F4}\definecolor{FolioTlDarkMuted}{HTML}{A6ADC8}\definecolor{FolioTlDarkBd}{HTML}{313244}\definecolor{FolioTlDarkAcc}{HTML}{A6E3A1}
+
+\NewDocumentCommand{\timelineitem}{O{light} m m m}{%
+  \def\tl@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tl@t{Dark}\fi%
+  \noindent\tikz[baseline=-0.3ex]{\fill[FolioTl\tl@t Acc] (0,0) circle (3pt);}\hspace{8pt}%
+  {\sffamily\small\bfseries\color{FolioTl\tl@t Fg}#3} \hfill {\sffamily\scriptsize\color{FolioTl\tl@t Muted}#2}\\[-1pt]
+  \hspace*{14pt}{\sffamily\footnotesize\color{FolioTl\tl@t Muted}#4}\par\vspace{6pt}%
+}
+
+\NewDocumentEnvironment{timeline}{O{light}}{%
+  \def\tl@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tl@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioTl\tl@t Bg, colframe=FolioTl\tl@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=4pt]
+}{%
+  \end{tcolorbox}
+}

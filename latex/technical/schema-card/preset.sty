@@ -1,0 +1,20 @@
+% latex/technical/schema-card/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Data Schema Card Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tabularx}
+\RequirePackage{xparse}
+
+\definecolor{FolioScLightBg}{HTML}{FFFFFF}\definecolor{FolioScLightHdr}{HTML}{F4F4F5}\definecolor{FolioScLightFg}{HTML}{18181B}\definecolor{FolioScLightMuted}{HTML}{52525B}\definecolor{FolioScLightBd}{HTML}{E4E4E7}\definecolor{FolioScLightAcc}{HTML}{6D28D9}
+\definecolor{FolioScDarkBg}{HTML}{1E1E2E}\definecolor{FolioScDarkHdr}{HTML}{181825}\definecolor{FolioScDarkFg}{HTML}{CDD6F4}\definecolor{FolioScDarkMuted}{HTML}{A6ADC8}\definecolor{FolioScDarkBd}{HTML}{313244}\definecolor{FolioScDarkAcc}{HTML}{CBA6F7}
+
+\NewDocumentEnvironment{schemacard}{O{light} m +b}{%
+  \def\sc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\sc@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioSc\sc@t Bg, colframe=FolioSc\sc@t Bd, colbacktitle=FolioSc\sc@t Hdr, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=6pt, bottom=6pt, title={\ttfamily\footnotesize\bfseries\color{FolioSc\sc@t Fg}#2 \hfill \sffamily\scriptsize\color{FolioSc\sc@t Muted}SCHEMA}]
+  \sffamily\footnotesize\color{FolioSc\sc@t Fg}%
+  \begin{tabularx}{\linewidth}{@{}llX@{}}
+  #3
+  \end{tabularx}\end{tcolorbox}
+}{}

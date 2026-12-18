@@ -1,0 +1,17 @@
+% latex/lists/bibliography-list/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{bibliographylist}[light][References (Harvard)]
+  \bibentry[light]{Castro, M. and Liskov, B. (1999) `Practical Byzantine fault tolerance', \textit{OSDI}, 99, pp. 173--186.}
+  \bibentry[light]{Lamport, L. (1978) `Time, clocks, and the ordering of events', \textit{CACM}, 21(7), pp. 558--565.}
+\end{bibliographylist}
+
+\begin{bibliographylist}[dark][References (Harvard)]
+  \bibentry[dark]{Castro, M. and Liskov, B. (1999) `Practical Byzantine fault tolerance', \textit{OSDI}, 99, pp. 173--186.}
+  \bibentry[dark]{Lamport, L. (1978) `Time, clocks, and the ordering of events', \textit{CACM}, 21(7), pp. 558--565.}
+\end{bibliographylist}
+\end{document}

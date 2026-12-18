@@ -1,0 +1,31 @@
+% latex/badges/priority-badge/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Priority Badge Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\definecolor{FolioPrioLightP0Bg}{HTML}{FEF2F2}\definecolor{FolioPrioLightP0Fg}{HTML}{B91C1C}\definecolor{FolioPrioLightP0Bd}{HTML}{FECACA}
+\definecolor{FolioPrioLightP1Bg}{HTML}{FFF7ED}\definecolor{FolioPrioLightP1Fg}{HTML}{C2410C}\definecolor{FolioPrioLightP1Bd}{HTML}{FED7AA}
+\definecolor{FolioPrioLightP2Bg}{HTML}{EFF6FF}\definecolor{FolioPrioLightP2Fg}{HTML}{1D4ED8}\definecolor{FolioPrioLightP2Bd}{HTML}{BFDBFE}
+\definecolor{FolioPrioLightP3Bg}{HTML}{F4F4F5}\definecolor{FolioPrioLightP3Fg}{HTML}{52525B}\definecolor{FolioPrioLightP3Bd}{HTML}{D4D4D8}
+
+\definecolor{FolioPrioDarkP0Bg}{HTML}{2F1B24}\definecolor{FolioPrioDarkP0Fg}{HTML}{F38BA8}\definecolor{FolioPrioDarkP0Bd}{HTML}{522B3B}
+\definecolor{FolioPrioDarkP1Bg}{HTML}{2D2518}\definecolor{FolioPrioDarkP1Fg}{HTML}{FAB387}\definecolor{FolioPrioDarkP1Bd}{HTML}{4D3E25}
+\definecolor{FolioPrioDarkP2Bg}{HTML}{1E293B}\definecolor{FolioPrioDarkP2Fg}{HTML}{89B4FA}\definecolor{FolioPrioDarkP2Bd}{HTML}{334155}
+\definecolor{FolioPrioDarkP3Bg}{HTML}{313244}\definecolor{FolioPrioDarkP3Fg}{HTML}{A6ADC8}\definecolor{FolioPrioDarkP3Bd}{HTML}{45475A}
+
+% \prioritybadge[light|dark][P0|P1|P2|P3]{label}
+\NewDocumentCommand{\prioritybadge}{O{light} O{P2} m}{%
+  \def\pb@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\pb@t{Dark}\fi%
+  \tikz[baseline=(p.base)]\node[
+    inner xsep=6pt, inner ysep=2pt,
+    rounded corners=3pt,
+    fill=FolioPrio\pb@t #2Bg,
+    draw=FolioPrio\pb@t #2Bd,
+    line width=0.5pt,
+    text=FolioPrio\pb@t #2Fg,
+    font=\sffamily\footnotesize\bfseries
+  ] (p) {$\bullet$\hspace{3pt}#3};%
+}

@@ -1,0 +1,36 @@
+% latex/callouts/callout-box/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Callout Box Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioCallLightNoteBar}{HTML}{111111}\definecolor{FolioCallLightNoteBg}{HTML}{F4F4F5}\definecolor{FolioCallLightNoteFg}{HTML}{18181B}\definecolor{FolioCallLightNoteBd}{HTML}{E4E4E7}
+\definecolor{FolioCallLightTipBar}{HTML}{0F766E}\definecolor{FolioCallLightTipBg}{HTML}{F0FDFA}\definecolor{FolioCallLightTipFg}{HTML}{134E4A}\definecolor{FolioCallLightTipBd}{HTML}{CCFBF1}
+\definecolor{FolioCallLightWarnBar}{HTML}{B45309}\definecolor{FolioCallLightWarnBg}{HTML}{FFFBEB}\definecolor{FolioCallLightWarnFg}{HTML}{78350F}\definecolor{FolioCallLightWarnBd}{HTML}{FDE68A}
+\definecolor{FolioCallLightDangerBar}{HTML}{991B1B}\definecolor{FolioCallLightDangerBg}{HTML}{FEF2F2}\definecolor{FolioCallLightDangerFg}{HTML}{7F1D1D}\definecolor{FolioCallLightDangerBd}{HTML}{FECACA}
+
+\definecolor{FolioCallDarkNoteBar}{HTML}{89B4FA}\definecolor{FolioCallDarkNoteBg}{HTML}{1E1E2E}\definecolor{FolioCallDarkNoteFg}{HTML}{CDD6F4}\definecolor{FolioCallDarkNoteBd}{HTML}{313244}
+\definecolor{FolioCallDarkTipBar}{HTML}{94E2D5}\definecolor{FolioCallDarkTipBg}{HTML}{18272A}\definecolor{FolioCallDarkTipFg}{HTML}{CDD6F4}\definecolor{FolioCallDarkTipBd}{HTML}{294549}
+\definecolor{FolioCallDarkWarnBar}{HTML}{F9E2AF}\definecolor{FolioCallDarkWarnBg}{HTML}{2A241A}\definecolor{FolioCallDarkWarnFg}{HTML}{FDE68A}\definecolor{FolioCallDarkWarnBd}{HTML}{4A3D23}
+\definecolor{FolioCallDarkDangerBar}{HTML}{F38BA8}\definecolor{FolioCallDarkDangerBg}{HTML}{2B1A22}\definecolor{FolioCallDarkDangerFg}{HTML}{F9D0DC}\definecolor{FolioCallDarkDangerBd}{HTML}{4D2736}
+
+% \begin{calloutbox}[light|dark][Note|Tip|Warn|Danger]{Title} ... \end{calloutbox}
+\NewDocumentEnvironment{calloutbox}{O{light} O{Note} m}{%
+  \def\cb@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\cb@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=FolioCall\cb@t #2Bg,
+    colframe=FolioCall\cb@t #2Bd,
+    borderline west={3pt}{0pt}{FolioCall\cb@t #2Bar},
+    arc=6pt, boxrule=0.6pt,
+    left=12pt, right=12pt, top=8pt, bottom=8pt,
+    coltext=FolioCall\cb@t #2Fg,
+    fontupper=\sffamily\small
+  ]
+  {\bfseries\scriptsize\color{FolioCall\cb@t #2Bar}\MakeUppercase{#3}}\par\vspace{3pt}%
+}{%
+  \end{tcolorbox}
+}

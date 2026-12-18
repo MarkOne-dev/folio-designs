@@ -1,0 +1,19 @@
+% latex/technical/architecture-flow/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=6cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{architectureflow}[light]{Request Lifecycle}
+  \flownode[light]{Client SDK}{TLS 1.3} $\rightarrow$
+  \flownode[light][highlight]{Edge Proxy}{Rate Limit} $\rightarrow$
+  \flownode[light]{Auth Worker}{JWT / RBAC}
+\end{architectureflow}
+
+\begin{architectureflow}[dark]{Request Lifecycle}
+  \flownode[dark]{Client SDK}{TLS 1.3} $\rightarrow$
+  \flownode[dark][highlight]{Edge Proxy}{Rate Limit} $\rightarrow$
+  \flownode[dark]{Auth Worker}{JWT / RBAC}
+\end{architectureflow}
+\end{document}
