@@ -124,4 +124,9 @@
   body
 }
 
-#let apply-code-block = code-block-theme
+#let apply(theme: "dark", accent: auto, body) = code-block-theme(
+  theme: theme,
+  body,
+)
+
+#let apply-code-block = apply

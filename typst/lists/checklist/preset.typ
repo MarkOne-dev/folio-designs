@@ -86,3 +86,13 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#A6E3A1") } else { rgb("#0F766E") }
+  set list(
+    spacing: 0.65em,
+    marker: text(fill: c-accent, weight: "bold", "▪"),
+  )
+  body
+}

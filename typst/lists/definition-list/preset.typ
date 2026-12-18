@@ -40,3 +40,15 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-accent = if accent != auto { accent } else if is-dark { rgb("#89B4FA") } else { rgb("#111111") }
+  set terms(spacing: 0.7em, hanging-indent: 1.5em)
+  show terms.item: it => {
+    text(weight: "bold", fill: c-accent, it.term)
+    h(6pt)
+    it.description
+  }
+  body
+}

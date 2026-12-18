@@ -41,4 +41,9 @@
   body
 }
 
-#let apply-clean-footer = clean-footer
+#let apply(theme: "light", accent: auto, body) = clean-footer(
+  theme: theme,
+  body,
+)
+
+#let apply-clean-footer = apply

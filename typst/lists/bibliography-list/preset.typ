@@ -46,3 +46,11 @@
     },
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-fg = if is-dark { rgb("#CDD6F4") } else { rgb("#18181B") }
+  show bibliography: set par(leading: 0.65em)
+  show bibliography: set text(size: 0.9em, fill: c-fg)
+  body
+}

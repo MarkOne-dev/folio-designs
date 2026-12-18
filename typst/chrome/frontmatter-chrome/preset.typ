@@ -40,4 +40,9 @@
   body
 }
 
-#let apply-frontmatter-chrome = frontmatter-chrome
+#let apply(theme: "light", accent: auto, body) = frontmatter-chrome(
+  theme: theme,
+  body,
+)
+
+#let apply-frontmatter-chrome = apply

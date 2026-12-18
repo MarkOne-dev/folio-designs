@@ -40,3 +40,13 @@
     ],
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  show quote.where(block: true): it => callout-box(
+    theme: theme,
+    variant: "note",
+    title: it.attribution,
+    it.body,
+  )
+  body
+}

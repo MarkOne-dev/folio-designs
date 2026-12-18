@@ -25,3 +25,15 @@
     ),
   )
 }
+
+#let apply(theme: "light", accent: auto, body) = {
+  let is-dark = theme == "dark"
+  let c-fg = if is-dark { rgb("#A6ADC8") } else { rgb("#52525B") }
+  show footnote.entry: it => text(size: 0.85em, style: "italic", fill: c-fg, it)
+  show quote.where(block: true): it => footnote-aside(
+    theme: theme,
+    label: if it.attribution != none { it.attribution } else { "Note" },
+    it.body,
+  )
+  body
+}
