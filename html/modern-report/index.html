@@ -3,24 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Modern Report</title>
+  <meta name="description" content="A restrained editorial system for technical documentation.">
+  <title>Modern Report — Folio</title>
   <link rel="stylesheet" href="../folio-components.css">
 </head>
 <body>
   <main>
-    <section class="folio-cover">
-      <h1>Modern Report</h1>
-      <p class="subtitle">A documentation-as-code preset</p>
-      <p>Folio</p>
-      <p class="date">2026</p>
-    </section>
+    <header class="folio-cover">
+      <div>
+        <div class="eyebrow">Folio / Document System</div>
+        <h1>Modern Report</h1>
+        <p class="subtitle">A restrained system for technical communication.</p>
+      </div>
+      <div class="meta">
+        <div><span class="meta-label">Prepared by</span>Folio Design Team</div>
+        <div><span class="meta-label">Issued</span>17 December 2026</div>
+      </div>
+    </header>
+    <nav class="folio-toc" aria-label="Contents"><strong>Contents</strong><ul><li><a href="#case">The case for designed documentation</a></li><li><a href="#system">A system, not a skin</a></li><li><a href="#adoption">Adoption checklist</a></li></ul></nav>
     <article>
-      <h1 class="folio-section-heading">Introduction</h1>
-      <p>This preset demonstrates reusable document components for Folio.</p>
-      <folio-callout kind="info" title="About this preset">Components are defined once and implemented per rendering engine.</folio-callout>
-      <h1 class="folio-section-heading">Implementation</h1>
-      <folio-code-block language="text"><pre>print("Hello from Folio")</pre></folio-code-block>
-      <folio-quote>Good document design should be reusable, predictable, and readable.</folio-quote>
+      <div class="folio-header"><span>Folio / Document System</span><span>Modern Report</span></div>
+      <h1 id="case" class="folio-section-heading">The case for designed documentation</h1>
+      <p>Documentation is not a container for information. It is the interface through which a team makes decisions, shares context, and preserves operational memory.</p>
+      <folio-callout kind="success" title="Design principle">A document should make the next action obvious — whether that action is reading, deciding, implementing, or reviewing.</folio-callout>
+      <h2>A visual contract</h2>
+      <p>A good preset makes the right things easy to scan. It gives structure to long pages without competing with the content, and it uses emphasis only when emphasis carries meaning.</p>
+      <table class="folio-table"><thead><tr><th>Concern</th><th>Decision</th><th>Signal</th></tr></thead><tbody><tr><td>Hierarchy</td><td>Clear section rhythm</td><td>Scale and whitespace</td></tr><tr><td>Navigation</td><td>Stable page context</td><td>Header and footer</td></tr><tr><td>Emphasis</td><td>Semantic callouts</td><td>Color and weight</td></tr></tbody></table>
+      <h1 id="system" class="folio-section-heading">A system, not a skin</h1>
+      <p>The preset is built from a small vocabulary of components. Each component has a clear role, a controlled visual weight, and an implementation for every supported rendering engine.</p>
+      <h2>Component anatomy</h2>
+      <folio-callout kind="warning" title="Implementation note">Components should expose intent — <code>warning</code>, <code>success</code>, and <code>info</code> — rather than forcing authors to choose arbitrary colors.</folio-callout>
+      <folio-code-block language="javascript"><pre>const message = callout({
+  title: "A semantic message",
+  kind: "info"
+});</pre></folio-code-block>
+      <folio-quote>Consistency is not repetition. It is the quiet confidence that every part belongs to the same system.</folio-quote>
+      <h1 id="adoption" class="folio-section-heading">Adoption checklist</h1>
+      <ul><li>Define the document intent before choosing a preset.</li><li>Use one primary accent and reserve it for meaning.</li><li>Keep examples short enough to scan and real enough to trust.</li><li>Treat the footer, table of contents, and references as part of the design.</li></ul>
+      <section class="folio-references"><h2>References</h2><ol><li>Folio Design Principles. Internal working paper, 2026.</li><li>Documentation Systems for Product Teams. Folio Research, 2025.</li><li>Typesetting as an Information Architecture. Design Systems Review, 2024.</li></ol></section>
+      <footer class="folio-footer"><span>Design principles for documentation teams</span><span>folio.designs</span></footer>
     </article>
   </main>
   <script src="../folio-components.js"></script>

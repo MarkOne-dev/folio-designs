@@ -4,5 +4,6 @@ format:
   html:
     toc: true
     theme: default
+    css: ../../html/folio-components.css
 filters:
   - ../folio-components.lua

@@ -2,5 +2,7 @@ from: markdown
 to: html
 standalone: true
 toc: true
+css:
+  - ../../html/folio-components.css
 filters:
   - ../folio-components.lua

@@ -1,19 +1,65 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../folio-components}
-\usepackage[margin=2.2cm]{geometry}
-\usepackage{hyperref}
+\usepackage[margin=1.8cm,includehead,includefoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \begin{document}
-\folioCover{Modern Report}{A documentation-as-code preset}{Folio}{2026}
-\folioHeader{Folio Designs}{Modern Report}
-\folioFooter{Documentation as code}{}
+\folioCover{Modern Report}{A restrained system for technical communication}{Folio Design Team}{17 December 2026}
+\folioHeader{FOLIO / DOCUMENT SYSTEM}{MODERN REPORT}
+\folioFooter{Design principles for documentation teams}{}
 \folioContents
-\folioSection{Introduction}
-This preset demonstrates reusable document components for Folio.
-\begin{folioCallout}{About this preset}
-Components are defined once and implemented per rendering engine.
+
+\folioSection{The case for designed documentation}
+Documentation is not a container for information. It is the interface through which a team makes decisions, shares context, and preserves operational memory.
+
+\begin{folioCallout}[info]{Design principle}
+A document should make the next action obvious --- whether that action is reading, deciding, implementing, or reviewing.
 \end{folioCallout}
-\folioSection{Implementation}
+
+\folioSection[2]{A visual contract}
+A good preset makes the right things easy to scan. It gives structure to long pages without competing with the content, and it uses emphasis only when emphasis carries meaning.
+
+\begin{center}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.34\textwidth}p{0.28\textwidth}@{}}
+\toprule
+\textbf{Concern} & \textbf{Decision} & \textbf{Signal}\\
+\midrule
+Hierarchy & Clear section rhythm & Scale and whitespace\\
+Navigation & Stable page context & Header and footer\\
+Emphasis & Semantic callouts & Color and weight\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\folioSection{A system, not a skin}
+The preset is built from a small vocabulary of components. Each component has a clear role, a controlled visual weight, and an implementation for every supported rendering engine.
+
+\folioSection[2]{Component anatomy}
+\begin{folioCallout}[warning]{Implementation note}
+Components should expose intent --- \texttt{warning}, \texttt{success}, and \texttt{info} --- rather than forcing authors to choose arbitrary colors.
+\end{folioCallout}
+
 \begin{folioCode}[Python]
-print("Hello from Folio")
+from folio import callout
+callout("A semantic message", kind="info")
 \end{folioCode}
+
+\begin{folioQuote}
+Consistency is not repetition. It is the quiet confidence that every part belongs to the same system.
+\end{folioQuote}
+
+\folioSection{Adoption checklist}
+\begin{itemize}
+  \item Define the document intent before choosing a preset.
+  \item Use one primary accent and reserve it for meaning.
+  \item Keep examples short enough to scan and real enough to trust.
+  \item Treat the footer, table of contents, and references as part of the design.
+\end{itemize}
+
+\folioBibliography
+\begin{enumerate}
+  \item Folio Design Principles. Internal working paper, 2026.
+  \item Documentation Systems for Product Teams. Folio Research, 2025.
+  \item Typesetting as an Information Architecture. Design Systems Review, 2024.
+\end{enumerate}
 \end{document}
