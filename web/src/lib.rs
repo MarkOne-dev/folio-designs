@@ -82,20 +82,7 @@ impl Render for Gallery {
 
 #[cfg(target_family = "wasm")]
 fn web_application() -> Application {
-    use gpui_kit::assets::Assets;
-    use gpui_kit::web::{CanvasFontFallback, WebBackendPreference, WebPlatform};
-    use std::rc::Rc;
-    use std::sync::Arc;
-
-    let platform = Rc::new(WebPlatform::new_with_backend_and_font_fallback(
-        false,
-        WebBackendPreference::Auto,
-        CanvasFontFallback::EmojiAndCjk,
-    ));
-    let http_client = Arc::new(platform.fetch_http_client());
-    Application::with_platform(platform)
-        .with_http_client(http_client)
-        .with_assets(Assets::new("/folio-designs/"))
+    gpui_platform::single_threaded_web()
 }
 
 #[wasm_bindgen]
@@ -105,7 +92,7 @@ pub fn run() -> Result<(), JsValue> {
     tracing_wasm::set_as_global_default();
 
     #[cfg(target_family = "wasm")]
-    gpui_kit::platform::web_init();
+    gpui_platform::web_init();
 
     #[cfg(target_family = "wasm")]
     let app = web_application();

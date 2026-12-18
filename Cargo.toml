@@ -7,4 +7,5 @@ edition = "2024"
 
 [workspace.dependencies]
 gpui-kit = "1.0.0"
+gpui_platform = { package = "gpui_platform", version = "=0.3.0", default-features = false, features = ["multithreaded"] }
 log = "0.4"
