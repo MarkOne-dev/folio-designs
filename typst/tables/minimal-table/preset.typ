@@ -12,9 +12,10 @@
   inset-x: 10pt,
   inset-y: 7pt,
   body,
-) = {
+) = context {
   let is-dark = theme == "dark"
-  let c-accent = if accent != auto { accent } else if is-dark { rgb("#313244") } else { rgb("#111111") }
+  let shared-accent = state("folio-accent", none).get()
+  let c-accent = if accent != auto { accent } else if shared-accent != none { shared-accent } else if is-dark { rgb("#313244") } else { rgb("#111111") }
   let c-stripe = if stripe != auto { stripe } else if is-dark { rgb("#181825") } else { rgb("#F4F4F5") }
   let c-border = if border != auto { border } else if is-dark { rgb("#45475A") } else { rgb("#D4D4D8") }
   let c-divider = if divider != auto { divider } else if is-dark { rgb("#313244") } else { rgb("#E4E4E7") }

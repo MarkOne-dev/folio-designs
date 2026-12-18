@@ -13,7 +13,6 @@
 % \usecorporatechrome[light|dark]{Org}{Classification}{DocID}{Legal}
 \NewDocumentCommand{\usecorporatechrome}{O{light} m m m m}{%
   \def\cc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\cc@t{Dark}\fi%
-  \pagecolor{FolioCorp\cc@t Bg}\color{FolioCorp\cc@t Fg}%
   \pagestyle{fancy}\fancyhf{}%
   \renewcommand{\headrulewidth}{1.2pt}\renewcommand{\footrulewidth}{0.5pt}%
   \fancyhead[L]{\sffamily\footnotesize\bfseries\color{FolioCorp\cc@t Acc}\MakeUppercase{#2}}%
