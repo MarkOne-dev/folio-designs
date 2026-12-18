@@ -40,3 +40,5 @@
   )
   body
 }
+
+#let apply-clean-footer = clean-footer

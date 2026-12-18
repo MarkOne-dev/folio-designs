@@ -39,3 +39,5 @@
   }
   body
 }
+
+#let apply-frontmatter-chrome = frontmatter-chrome

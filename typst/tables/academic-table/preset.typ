@@ -54,3 +54,36 @@
     },
   )
 }
+
+#let apply-academic-table(
+  theme: "light", // "light" | "dark"
+  inset-x: 8pt,
+  inset-y: 6pt,
+  body,
+) = {
+  let is-dark = theme == "dark"
+  let c-fg = if is-dark { rgb("#CDD6F4") } else { rgb("#111111") }
+  let c-rule = if is-dark { rgb("#CDD6F4") } else { rgb("#111111") }
+  let c-mid = if is-dark { rgb("#45475A") } else { rgb("#71717A") }
+
+  set table(
+    inset: (x: inset-x, y: inset-y),
+    fill: none,
+    stroke: (_, y) => if y == 0 {
+      (top: 1.4pt + c-rule, bottom: 0.7pt + c-mid)
+    } else {
+      none
+    },
+  )
+
+  show table.cell: set text(fill: c-fg, size: 0.9em)
+  show table.cell.where(y: 0): set text(weight: "bold", fill: c-fg)
+
+  show table: it => block(
+    width: 100%,
+    stroke: (bottom: 1.4pt + c-rule),
+    it,
+  )
+
+  body
+}

@@ -51,3 +51,5 @@
 
   body
 }
+
+#let apply-minimal-table = minimal-table

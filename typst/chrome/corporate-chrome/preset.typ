@@ -80,3 +80,5 @@
   )
   body
 }
+
+#let apply-corporate-chrome = corporate-chrome
