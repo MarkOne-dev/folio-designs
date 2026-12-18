@@ -12,7 +12,6 @@
 % \useacademicrunninghead[light|dark]{Short Paper Title}
 \NewDocumentCommand{\useacademicrunninghead}{O{light} m}{%
   \def\ar@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ar@t{Dark}\fi%
-  \pagecolor{FolioAc\ar@t Bg}\color{FolioAc\ar@t Fg}%
   \pagestyle{fancy}\fancyhf{}%
   \renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0pt}%
   \fancyhead[L]{\footnotesize\itshape\color{FolioAc\ar@t Muted}\leftmark}%

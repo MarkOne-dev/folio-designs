@@ -5,14 +5,15 @@
   annotations: (), // array of (title, desc) tuples
   radius: 6pt,
   figure-body,
-) = {
+) = context {
   let is-dark = theme == "dark"
+  let shared-accent = state("folio-accent", none).get()
   let c-bg = if is-dark { rgb("#1E1E2E") } else { white }
   let c-panel = if is-dark { rgb("#181825") } else { rgb("#FAFAFA") }
   let c-fg = if is-dark { rgb("#CDD6F4") } else { rgb("#18181B") }
   let c-muted = if is-dark { rgb("#A6ADC8") } else { rgb("#52525B") }
   let c-border = if is-dark { rgb("#313244") } else { rgb("#E4E4E7") }
-  let c-accent = if is-dark { rgb("#89B4FA") } else { rgb("#111111") }
+  let c-accent = if shared-accent != none { shared-accent } else if is-dark { rgb("#89B4FA") } else { rgb("#111111") }
   let c-badge-fg = if is-dark { rgb("#11111B") } else { white }
 
   block(
