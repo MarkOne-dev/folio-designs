@@ -82,13 +82,16 @@ impl Render for Gallery {
 
 #[cfg(target_family = "wasm")]
 fn web_application() -> Application {
+    use gpui_kit::assets::Assets;
     use gpui_kit::web::WebPlatform;
     use std::rc::Rc;
     use std::sync::Arc;
 
     let platform = Rc::new(WebPlatform::new(false));
     let http_client = Arc::new(platform.fetch_http_client());
-    Application::with_platform(platform).with_http_client(http_client)
+    Application::with_platform(platform)
+        .with_http_client(http_client)
+        .with_assets(Assets::new("/folio-designs/"))
 }
 
 #[wasm_bindgen]

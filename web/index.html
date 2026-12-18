@@ -6,8 +6,9 @@
   <title>Folio Designs — GPUI Kit Gallery</title>
   <style>
     html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f7f8f7; }
-    canvas { display: block; width: 100%; height: 100%; }
-    #loading { position: fixed; inset: 0; display: grid; place-items: center; font: 14px system-ui; color: #17212b; }
+    body > canvas { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; }
+    #loading { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; font: 14px system-ui; color: #17212b; background: #f7f8f7; }
+    #loading.error { color: #b42318; padding: 24px; text-align: center; }
   </style>
 </head>
 <body>
