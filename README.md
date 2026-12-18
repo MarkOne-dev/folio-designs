@@ -16,10 +16,6 @@ folio-designs/
 │   └── design.schema.json
 ├── components/
 │   └── index.json
-├── site/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
 ├── web/
 │   ├── src/lib.rs
 │   ├── src/main.js
@@ -58,7 +54,7 @@ A component is engine-agnostic at the catalog level. Its implementation points t
 
 ## Component gallery
 
-The static gallery under `site/` previews the component library without requiring a rendering engine. The primary gallery under `web/` is a Rust/WebAssembly application built with `gpui-kit`; it renders the same component catalog on a GPU-accelerated canvas. GPUI Kit currently requires the nightly Rust toolchain for its WASM dependency stack. Open `site/index.html` for the fallback or run `make -C web build` to build the GPUI Kit gallery. The GitHub Pages workflow publishes the WASM gallery from the `develop` branch.
+The gallery under `web/` is a Rust/WebAssembly application built with `gpui-kit`; it renders the component catalog on a GPU-accelerated canvas. GPUI Kit currently requires the nightly Rust toolchain for its WASM dependency stack. Run `make -C web build` to build the gallery. The GitHub Pages workflow publishes the WASM gallery from the `develop` branch.
 
 All metadata and source code in this repository must be written in English.
 
