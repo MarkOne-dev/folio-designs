@@ -25,7 +25,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "academic-running-head",
@@ -53,7 +54,8 @@
         "rule": "#45475A"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "global"
   },
   {
     "id": "academic-table",
@@ -81,7 +83,8 @@
         "mid": "#45475A"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "global"
   },
   {
     "id": "api-endpoint",
@@ -111,7 +114,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "architecture-flow",
@@ -139,7 +143,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "bar-chart",
@@ -171,7 +176,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "bibliography-list",
@@ -199,7 +205,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "callout-box",
@@ -229,7 +236,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "callout-figure",
@@ -257,7 +265,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "changelog-entry",
@@ -289,7 +298,8 @@
         "radius": "4pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "checklist",
@@ -321,7 +331,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "citation-block",
@@ -349,7 +360,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "clean-footer",
@@ -377,7 +389,8 @@
         "muted": "#A6ADC8"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "code-block",
@@ -409,7 +422,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "JetBrains Mono"
+    "recommended_font": "JetBrains Mono",
+    "apply_mode": "global"
   },
   {
     "id": "comparison-grid",
@@ -441,7 +455,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "corporate-chrome",
@@ -469,7 +484,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "definition-list",
@@ -497,7 +513,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "diff-block",
@@ -525,7 +542,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "JetBrains Mono"
+    "recommended_font": "JetBrains Mono",
+    "apply_mode": "component"
   },
   {
     "id": "doc-header",
@@ -555,7 +573,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "donut-chart",
@@ -583,7 +602,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "dropcap-lead",
@@ -611,7 +631,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "exec-summary",
@@ -643,7 +664,8 @@
         "radius": "4pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "figure-frame",
@@ -673,7 +695,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "footnote-aside",
@@ -701,7 +724,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "formula-box",
@@ -729,7 +753,8 @@
         "radius": "4pt"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "frontmatter-chrome",
@@ -757,7 +782,8 @@
         "muted": "#A6ADC8"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "global"
   },
   {
     "id": "gallery-grid",
@@ -785,7 +811,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "heatmap-grid",
@@ -817,7 +844,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "kpi-cards",
@@ -847,7 +875,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "letterhead-header",
@@ -875,7 +904,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "meta-grid",
@@ -905,7 +935,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "minimal-page-chrome",
@@ -933,7 +964,8 @@
         "rule": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "minimal-table",
@@ -965,7 +997,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "numbered-section-header",
@@ -993,7 +1026,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "pricing-table",
@@ -1021,7 +1055,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "priority-badge",
@@ -1049,7 +1084,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "progress-bar",
@@ -1079,7 +1115,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "quote-card",
@@ -1109,7 +1146,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "global"
   },
   {
     "id": "risk-matrix",
@@ -1137,7 +1175,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "schema-card",
@@ -1165,7 +1204,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "signature-block",
@@ -1195,7 +1235,8 @@
         "radius": "4pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "sparkline",
@@ -1225,7 +1266,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "status-badge",
@@ -1259,7 +1301,8 @@
         "radius": "99pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "step-list",
@@ -1289,7 +1332,8 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "tag-cloud",
@@ -1317,7 +1361,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   },
   {
     "id": "terminal-session",
@@ -1345,7 +1390,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "JetBrains Mono"
+    "recommended_font": "JetBrains Mono",
+    "apply_mode": "component"
   },
   {
     "id": "theorem-box",
@@ -1373,7 +1419,8 @@
         "border": "#313244"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "thesis-book-chrome",
@@ -1401,7 +1448,8 @@
         "rule": "#45475A"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "global"
   },
   {
     "id": "thesis-cover",
@@ -1429,7 +1477,8 @@
         "border": "#45475A"
       }
     },
-    "recommended_font": "Libertinus Serif"
+    "recommended_font": "Libertinus Serif",
+    "apply_mode": "component"
   },
   {
     "id": "timeline",
@@ -1461,6 +1510,7 @@
         "radius": "6pt"
       }
     },
-    "recommended_font": "Inter"
+    "recommended_font": "Inter",
+    "apply_mode": "component"
   }
 ]

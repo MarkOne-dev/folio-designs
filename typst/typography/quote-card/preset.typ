@@ -56,3 +56,15 @@
     },
   )
 }
+
+#let apply-quote-card(
+  theme: "dark", // "dark" | "light"
+  body,
+) = {
+  show quote.where(block: true): it => quote-card(
+    theme: theme,
+    author: it.attribution,
+    it.body,
+  )
+  body
+}

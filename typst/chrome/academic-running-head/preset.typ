@@ -52,3 +52,5 @@
   )
   body
 }
+
+#let apply-academic-running-head = academic-running-head
