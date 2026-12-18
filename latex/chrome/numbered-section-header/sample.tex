@@ -1,0 +1,18 @@
+% latex/chrome/numbered-section-header/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=5cm, margin=12pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tcolorbox}[colback=white, colframe=FolioSopLightBd, arc=4pt, boxrule=0.6pt]
+  \colorbox{FolioSopLightBg}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\ttfamily\footnotesize\bfseries\color{FolioSopLightFg}SOP-042 \hfill \sffamily 3. Incident Escalation \hfill \color{FolioSopLightMuted}Rev 2.1}}\\[8pt]
+  {\sffamily\footnotesize\color{FolioSopLightMuted}Controlled operational header for Standard Operating Procedures.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=FolioSopDarkBg!85!white, colframe=FolioSopDarkBd, arc=4pt, boxrule=0.6pt]
+  \colorbox{FolioSopDarkBg}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\ttfamily\footnotesize\bfseries\color{FolioSopDarkFg}SOP-042 \hfill \sffamily 3. Incident Escalation \hfill \color{FolioSopDarkMuted}Rev 2.1}}\\[8pt]
+  {\sffamily\footnotesize\color{FolioSopDarkMuted}Controlled operational header for Standard Operating Procedures.}
+\end{tcolorbox}
+\end{document}

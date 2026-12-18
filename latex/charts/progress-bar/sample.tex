@@ -1,0 +1,19 @@
+% latex/charts/progress-bar/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=9.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{progresslist}[light]{Thesis Milestone Completion}
+  \progressitem[light][Ok]{Literature Review}{100}
+  \progressitem[light][Acc]{Experimental Benchmarks}{72}
+  \progressitem[light][Warn]{Statistical Validation}{45}
+\end{progresslist}
+
+\begin{progresslist}[dark]{Thesis Milestone Completion}
+  \progressitem[dark][Ok]{Literature Review}{100}
+  \progressitem[dark][Acc]{Experimental Benchmarks}{72}
+  \progressitem[dark][Warn]{Statistical Validation}{45}
+\end{progresslist}
+\end{document}

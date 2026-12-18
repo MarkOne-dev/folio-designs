@@ -1,0 +1,30 @@
+% latex/layout/exec-summary/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Executive Summary Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioExLightBg}{HTML}{FFFFFF}\definecolor{FolioExLightHdr}{HTML}{111111}\definecolor{FolioExLightHdrFg}{HTML}{FFFFFF}\definecolor{FolioExLightFg}{HTML}{18181B}\definecolor{FolioExLightBd}{HTML}{D4D4D8}\definecolor{FolioExLightAcc}{HTML}{0F766E}\definecolor{FolioExLightRec}{HTML}{F0FDFA}
+\definecolor{FolioExDarkBg}{HTML}{1E1E2E}\definecolor{FolioExDarkHdr}{HTML}{181825}\definecolor{FolioExDarkHdrFg}{HTML}{CDD6F4}\definecolor{FolioExDarkFg}{HTML}{CDD6F4}\definecolor{FolioExDarkBd}{HTML}{313244}\definecolor{FolioExDarkAcc}{HTML}{A6E3A1}\definecolor{FolioExDarkRec}{HTML}{172A24}
+
+\NewDocumentEnvironment{execsummary}{O{light} O{Executive Summary}}{%
+  \def\ex@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ex@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioEx\ex@t Bg, colframe=FolioEx\ex@t Bd, colbacktitle=FolioEx\ex@t Hdr,
+    arc=4pt, boxrule=0.7pt, left=12pt, right=12pt, top=8pt, bottom=8pt,
+    title={\sffamily\footnotesize\bfseries\color{FolioEx\ex@t HdrFg}\MakeUppercase{#2}},
+    coltext=FolioEx\ex@t Fg, fontupper=\sffamily\small
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\NewDocumentCommand{\execrecommendation}{O{light} m}{%
+  \def\ex@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ex@t{Dark}\fi%
+  \begin{tcolorbox}[enhanced, colback=FolioEx\ex@t Rec, colframe=FolioEx\ex@t Rec, borderline west={2.5pt}{0pt}{FolioEx\ex@t Acc}, arc=3pt, boxrule=0pt, left=8pt, right=8pt, top=5pt, bottom=5pt, coltext=FolioEx\ex@t Fg, fontupper=\sffamily\footnotesize]
+    \textbf{\color{FolioEx\ex@t Acc}Recommendation:} #2
+  \end{tcolorbox}
+}

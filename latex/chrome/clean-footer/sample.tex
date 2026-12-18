@@ -1,0 +1,18 @@
+% latex/chrome/clean-footer/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=5cm, margin=12pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tcolorbox}[colback=FolioCfLightBg, colframe=black!15, arc=6pt, boxrule=0.6pt]
+  {\sffamily\footnotesize\color{FolioCfLightMuted}Minimalist footer layout for technical notes and articles.}\\[8pt]
+  {\sffamily\footnotesize\color{FolioCfLightMuted}Folio Design Notes} \hfill {\sffamily\footnotesize\bfseries\color{FolioCfLightFg}Page 3}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=FolioCfDarkBg, colframe=black!50, arc=6pt, boxrule=0.6pt]
+  {\sffamily\footnotesize\color{FolioCfDarkMuted}Minimalist footer layout for technical notes and articles.}\\[8pt]
+  \centering{\sffamily\footnotesize\color{FolioCfDarkMuted}Folio Design Notes · \textbf{\color{FolioCfDarkFg}Page 3}}
+\end{tcolorbox}
+\end{document}

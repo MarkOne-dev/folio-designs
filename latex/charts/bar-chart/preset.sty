@@ -1,0 +1,32 @@
+% latex/charts/bar-chart/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Bar Chart Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioBarLightBg}{HTML}{FFFFFF}\definecolor{FolioBarLightFg}{HTML}{18181B}\definecolor{FolioBarLightMuted}{HTML}{71717A}\definecolor{FolioBarLightTrack}{HTML}{F4F4F5}\definecolor{FolioBarLightBd}{HTML}{E4E4E7}\definecolor{FolioBarLightAcc}{HTML}{111111}
+\definecolor{FolioBarDarkBg}{HTML}{1E1E2E}\definecolor{FolioBarDarkFg}{HTML}{CDD6F4}\definecolor{FolioBarDarkMuted}{HTML}{A6ADC8}\definecolor{FolioBarDarkTrack}{HTML}{313244}\definecolor{FolioBarDarkBd}{HTML}{313244}\definecolor{FolioBarDarkAcc}{HTML}{89B4FA}
+
+% \barrow[light|dark]{Label}{Percent 0..100}{ValueText}
+\NewDocumentCommand{\barrow}{O{light} m m m}{%
+  \def\bc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\bc@t{Dark}\fi%
+  \noindent\begin{tabular}{@{}p{2.8cm}@{\hspace{8pt}}p{5.5cm}@{\hspace{8pt}}r@{}}
+    {\sffamily\footnotesize\color{FolioBar\bc@t Fg}#2} &
+    \tikz[baseline=-0.3ex]{
+      \fill[FolioBar\bc@t Track, rounded corners=3pt] (0,0) rectangle (5.4cm, 8pt);
+      \fill[FolioBar\bc@t Acc, rounded corners=3pt] (0,0) rectangle ({0.054*#3 cm}, 8pt);
+    } &
+    {\sffamily\footnotesize\bfseries\color{FolioBar\bc@t Muted}#4}
+  \end{tabular}\par\vspace{4pt}%
+}
+
+\NewDocumentEnvironment{barchart}{O{light} m}{%
+  \def\bc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\bc@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioBar\bc@t Bg, colframe=FolioBar\bc@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=8pt]
+  {\sffamily\small\bfseries\color{FolioBar\bc@t Fg}#2}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

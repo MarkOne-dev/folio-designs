@@ -1,0 +1,17 @@
+% latex/tables/risk-matrix/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{riskmatrix}[light]
+  R-01 & Single-region failover delay & Medium & High & \riskbadge{red!75!black}{CRITICAL} \\
+  R-02 & Signing key rotation drift & Low & High & \riskbadge{orange!80!black}{HIGH} \\
+\end{riskmatrix}
+
+\begin{riskmatrix}[dark]
+  R-01 & Single-region failover delay & Medium & High & \riskbadge{red!75!black}{CRITICAL} \\
+  R-02 & Signing key rotation drift & Low & High & \riskbadge{orange!80!black}{HIGH} \\
+\end{riskmatrix}
+\end{document}

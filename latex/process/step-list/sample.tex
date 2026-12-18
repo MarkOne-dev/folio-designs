@@ -1,0 +1,17 @@
+% latex/process/step-list/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{steplist}[light]
+  \stepitem[light]{1}{Import the preset}{Include \texttt{\textbackslash usepackage\{preset\}} in your preamble.}
+  \stepitem[light]{2}{Select a theme}{Pass \texttt{[light]} or \texttt{[dark]} to any component.}
+\end{steplist}
+
+\begin{steplist}[dark]
+  \stepitem[dark]{1}{Import the preset}{Include \texttt{\textbackslash usepackage\{preset\}} in your preamble.}
+  \stepitem[dark]{2}{Select a theme}{Pass \texttt{[light]} or \texttt{[dark]} to any component.}
+\end{steplist}
+\end{document}

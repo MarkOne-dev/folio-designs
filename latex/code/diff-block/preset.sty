@@ -1,0 +1,41 @@
+% latex/code/diff-block/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Diff Block Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioDiffLightBg}{HTML}{FFFFFF}\definecolor{FolioDiffLightHdr}{HTML}{F4F4F5}\definecolor{FolioDiffLightFg}{HTML}{18181B}\definecolor{FolioDiffLightBd}{HTML}{E4E4E7}
+\definecolor{FolioDiffLightAddBg}{HTML}{F0FDF4}\definecolor{FolioDiffLightAddFg}{HTML}{15803D}
+\definecolor{FolioDiffLightDelBg}{HTML}{FEF2F2}\definecolor{FolioDiffLightDelFg}{HTML}{B91C1C}
+
+\definecolor{FolioDiffDarkBg}{HTML}{1E1E2E}\definecolor{FolioDiffDarkHdr}{HTML}{181825}\definecolor{FolioDiffDarkFg}{HTML}{CDD6F4}\definecolor{FolioDiffDarkBd}{HTML}{313244}
+\definecolor{FolioDiffDarkAddBg}{HTML}{172A24}\definecolor{FolioDiffDarkAddFg}{HTML}{A6E3A1}
+\definecolor{FolioDiffDarkDelBg}{HTML}{2F1B24}\definecolor{FolioDiffDarkDelFg}{HTML}{F38BA8}
+
+\NewDocumentCommand{\diffadd}{O{light} m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \colorbox{FolioDiff\df@t AddBg}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\ttfamily\footnotesize\color{FolioDiff\df@t AddFg}+ #2}}\par\nointerlineskip%
+}
+\NewDocumentCommand{\diffdel}{O{light} m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \colorbox{FolioDiff\df@t DelBg}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\ttfamily\footnotesize\color{FolioDiff\df@t DelFg}- #2}}\par\nointerlineskip%
+}
+\NewDocumentCommand{\diffctx}{O{light} m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \colorbox{FolioDiff\df@t Bg}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\ttfamily\footnotesize\color{FolioDiff\df@t Fg}\phantom{+} #2}}\par\nointerlineskip%
+}
+
+\NewDocumentEnvironment{diffblock}{O{light} m}{%
+  \def\df@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\df@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=FolioDiff\df@t Bg, colframe=FolioDiff\df@t Bd, colbacktitle=FolioDiff\df@t Hdr,
+    arc=6pt, boxrule=0.6pt, left=0pt, right=0pt, top=4pt, bottom=4pt,
+    title={\ttfamily\footnotesize\bfseries\color{FolioDiff\df@t Fg}#2}
+  ]
+}{%
+  \end{tcolorbox}
+}

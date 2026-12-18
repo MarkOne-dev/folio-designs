@@ -1,0 +1,26 @@
+% latex/charts/sparkline/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Sparkline Card Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioSpkLightBg}{HTML}{FFFFFF}\definecolor{FolioSpkLightFg}{HTML}{111111}\definecolor{FolioSpkLightMuted}{HTML}{71717A}\definecolor{FolioSpkLightBd}{HTML}{E4E4E7}\definecolor{FolioSpkLightAcc}{HTML}{0F766E}
+\definecolor{FolioSpkDarkBg}{HTML}{1E1E2E}\definecolor{FolioSpkDarkFg}{HTML}{CDD6F4}\definecolor{FolioSpkDarkMuted}{HTML}{A6ADC8}\definecolor{FolioSpkDarkBd}{HTML}{313244}\definecolor{FolioSpkDarkAcc}{HTML}{A6E3A1}
+
+% \sparklinecard[light|dark]{Title}{Value}{Delta}{TikZ coordinates e.g. (0,0.2) (1,0.5) (2,0.8)}
+\NewDocumentCommand{\sparklinecard}{O{light} m m m m}{%
+  \def\sp@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\sp@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioSpk\sp@t Bg, colframe=FolioSpk\sp@t Bd, arc=6pt, boxrule=0.6pt, left=12pt, right=12pt, top=8pt, bottom=8pt]
+    \begin{tabular}{@{}p{7cm}@{}r@{}}
+      {\sffamily\scriptsize\color{FolioSpk\sp@t Muted}#2}\\[2pt]
+      {\sffamily\Large\bfseries\color{FolioSpk\sp@t Fg}#3}\hspace{8pt}{\sffamily\footnotesize\bfseries\color{FolioSpk\sp@t Acc}#4}
+      &
+      \raisebox{-0.3\height}{\begin{tikzpicture}[x=10pt, y=20pt]
+        \draw[FolioSpk\sp@t Acc, line width=1.4pt, smooth] plot coordinates {#5};
+      \end{tikzpicture}}
+    \end{tabular}
+  \end{tcolorbox}
+}

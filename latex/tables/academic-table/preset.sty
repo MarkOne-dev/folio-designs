@@ -1,0 +1,26 @@
+% latex/tables/academic-table/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Academic Booktabs Table Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{xparse}
+
+\definecolor{FolioAcTLightBg}{HTML}{FFFFFF}\definecolor{FolioAcTLightFg}{HTML}{111111}\definecolor{FolioAcTLightMuted}{HTML}{52525B}
+\definecolor{FolioAcTDarkBg}{HTML}{1E1E2E}\definecolor{FolioAcTDarkFg}{HTML}{CDD6F4}\definecolor{FolioAcTDarkMuted}{HTML}{A6ADC8}
+
+% \begin{academictable}[light|dark]{Caption}{Note}{Cols} ... \end{academictable}
+\NewDocumentEnvironment{academictable}{O{light} m m m +b}{%
+  \def\at@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\at@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioAcT\at@t Bg, colframe=FolioAcT\at@t Bg, arc=0pt, boxrule=0pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+  {\small\color{FolioAcT\at@t Fg}#2}\par\vspace{6pt}%
+  \small\color{FolioAcT\at@t Fg}%
+  \begin{tabularx}{\linewidth}{#4}
+  \toprule
+  #5
+  \bottomrule\end{tabularx}\par\vspace{4pt}%
+  {\scriptsize\itshape\color{FolioAcT\at@t Muted}#3}%
+  \end{tcolorbox}
+}{}

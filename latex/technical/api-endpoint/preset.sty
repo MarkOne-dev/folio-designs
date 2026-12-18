@@ -1,0 +1,23 @@
+% latex/technical/api-endpoint/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 API Endpoint Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioApiLightBg}{HTML}{FFFFFF}\definecolor{FolioApiLightHdr}{HTML}{FAFAFA}\definecolor{FolioApiLightFg}{HTML}{18181B}\definecolor{FolioApiLightMuted}{HTML}{52525B}\definecolor{FolioApiLightBd}{HTML}{E4E4E7}
+\definecolor{FolioApiDarkBg}{HTML}{1E1E2E}\definecolor{FolioApiDarkHdr}{HTML}{181825}\definecolor{FolioApiDarkFg}{HTML}{CDD6F4}\definecolor{FolioApiDarkMuted}{HTML}{A6ADC8}\definecolor{FolioApiDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\apiparam}{O{light} m m m}{%
+  \def\ap@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ap@t{Dark}\fi%
+  {\ttfamily\footnotesize\bfseries\color{FolioApi\ap@t Fg}#2} \hspace{6pt} {\ttfamily\scriptsize\color{FolioApi\ap@t Muted}#3} \hspace{6pt} {\sffamily\footnotesize\color{FolioApi\ap@t Muted}#4}\par\vspace{2pt}%
+}
+
+\NewDocumentEnvironment{apiendpoint}{O{light} m m m}{%
+  \def\ap@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ap@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioApi\ap@t Bg, colframe=FolioApi\ap@t Bd, colbacktitle=FolioApi\ap@t Hdr, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=6pt, bottom=6pt, title={\colorbox{blue!15}{\sffamily\scriptsize\bfseries\color{blue!70!black}#2}\hspace{8pt}{\ttfamily\footnotesize\bfseries\color{FolioApi\ap@t Fg}#3}}]
+  {\sffamily\footnotesize\color{FolioApi\ap@t Muted}#4}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

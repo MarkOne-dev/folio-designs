@@ -1,0 +1,27 @@
+% latex/layout/thesis-cover/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Thesis & Monograph Cover Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioTcLightBg}{HTML}{FFFFFF}\definecolor{FolioTcLightFg}{HTML}{111111}\definecolor{FolioTcLightMuted}{HTML}{52525B}\definecolor{FolioTcLightBd}{HTML}{D4D4D8}\definecolor{FolioTcLightAcc}{HTML}{A51C30}
+\definecolor{FolioTcDarkBg}{HTML}{1E1E2E}\definecolor{FolioTcDarkFg}{HTML}{CDD6F4}\definecolor{FolioTcDarkMuted}{HTML}{A6ADC8}\definecolor{FolioTcDarkBd}{HTML}{45475A}\definecolor{FolioTcDarkAcc}{HTML}{F38BA8}
+
+% \thesiscover[light|dark]{Institution}{Department}{DocType}{Title}{Subtitle}{Author}{Meta}
+\NewDocumentCommand{\thesiscover}{O{light} m m m m m m m}{%
+  \def\tc@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\tc@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioTc\tc@t Bg, colframe=FolioTc\tc@t Bd, arc=0pt, boxrule=0.6pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+    \centering
+    {\footnotesize\bfseries\color{FolioTc\tc@t Acc}\MakeUppercase{#2}}\\[2pt]
+    {\footnotesize\color{FolioTc\tc@t Muted}#3}\\[6pt]
+    \textcolor{FolioTc\tc@t Acc}{\rule{0.35\linewidth}{0.8pt}}\\[8pt]
+    {\footnotesize\itshape\color{FolioTc\tc@t Muted}#4}\\[4pt]
+    {\Large\bfseries\color{FolioTc\tc@t Fg}#5}\\[4pt]
+    {\small\itshape\color{FolioTc\tc@t Muted}#6}\\[10pt]
+    \textcolor{FolioTc\tc@t Bd}{\rule{\linewidth}{0.5pt}}\\[6pt]
+    {\small\bfseries\color{FolioTc\tc@t Fg}#7}\\[2pt]
+    {\scriptsize\color{FolioTc\tc@t Muted}#8}
+  \end{tcolorbox}
+}

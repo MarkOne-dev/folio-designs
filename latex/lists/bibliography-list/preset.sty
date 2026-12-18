@@ -1,0 +1,23 @@
+% latex/lists/bibliography-list/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Bibliography List Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioBibLightBg}{HTML}{FFFFFF}\definecolor{FolioBibLightFg}{HTML}{18181B}\definecolor{FolioBibLightBd}{HTML}{D4D4D8}
+\definecolor{FolioBibDarkBg}{HTML}{1E1E2E}\definecolor{FolioBibDarkFg}{HTML}{CDD6F4}\definecolor{FolioBibDarkBd}{HTML}{313244}
+
+\NewDocumentCommand{\bibentry}{O{light} m}{%
+  \def\bb@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\bb@t{Dark}\fi%
+  \noindent\hangindent=14pt\hangafter=1{\footnotesize\color{FolioBib\bb@t Fg}#2}\par\vspace{4pt}%
+}
+
+\NewDocumentEnvironment{bibliographylist}{O{light} O{References}}{%
+  \def\bb@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\bb@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioBib\bb@t Bg, colframe=FolioBib\bb@t Bd, arc=0pt, boxrule=0.6pt, left=14pt, right=14pt, top=10pt, bottom=6pt]
+  {\small\bfseries\color{FolioBib\bb@t Fg}\MakeUppercase{#2}}\par\vspace{2pt}\textcolor{FolioBib\bb@t Fg}{\rule{\linewidth}{0.8pt}}\par\vspace{6pt}%
+}{%
+  \end{tcolorbox}
+}

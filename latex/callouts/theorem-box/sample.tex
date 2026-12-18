@@ -1,0 +1,15 @@
+% latex/callouts/theorem-box/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{theorembox}[light]{Theorem 3.1 (Convergence)}
+  Every bounded monotone sequence of real numbers converges to its supremum.
+\end{theorembox}
+
+\begin{theorembox}[dark]{Definition 2.4 (Linearizability)}
+  A concurrent history is linearizable if each operation appears to take effect atomically at a single point between its invocation and response. \hfill $\square$
+\end{theorembox}
+\end{document}

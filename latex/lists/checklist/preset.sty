@@ -1,0 +1,29 @@
+% latex/lists/checklist/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Checklist Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{amssymb}
+\RequirePackage{xparse}
+
+\definecolor{FolioChkLightBg}{HTML}{FFFFFF}\definecolor{FolioChkLightHdr}{HTML}{F4F4F5}\definecolor{FolioChkLightFg}{HTML}{18181B}\definecolor{FolioChkLightMuted}{HTML}{71717A}\definecolor{FolioChkLightBd}{HTML}{E4E4E7}\definecolor{FolioChkLightDone}{HTML}{0F766E}\definecolor{FolioChkLightDoing}{HTML}{B45309}
+\definecolor{FolioChkDarkBg}{HTML}{1E1E2E}\definecolor{FolioChkDarkHdr}{HTML}{181825}\definecolor{FolioChkDarkFg}{HTML}{CDD6F4}\definecolor{FolioChkDarkMuted}{HTML}{A6ADC8}\definecolor{FolioChkDarkBd}{HTML}{313244}\definecolor{FolioChkDarkDone}{HTML}{A6E3A1}\definecolor{FolioChkDarkDoing}{HTML}{F9E2AF}
+
+\NewDocumentCommand{\checkitem}{O{light} O{todo} m}{%
+  \def\ck@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ck@t{Dark}\fi%
+  \noindent\ifnum\pdfstrcmp{#2}{done}=0
+    \textcolor{FolioChk\ck@t Done}{$\boxtimes$}\hspace{6pt}{\sffamily\footnotesize\color{FolioChk\ck@t Muted}#3}%
+  \else\ifnum\pdfstrcmp{#2}{doing}=0
+    \textcolor{FolioChk\ck@t Doing}{$\boxdot$}\hspace{6pt}{\sffamily\footnotesize\color{FolioChk\ck@t Fg}#3}%
+  \else
+    \textcolor{FolioChk\ck@t Muted}{$\square$}\hspace{6pt}{\sffamily\footnotesize\color{FolioChk\ck@t Fg}#3}%
+  \fi\fi\par\vspace{3pt}%
+}
+
+\NewDocumentEnvironment{checklist}{O{light} m}{%
+  \def\ck@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ck@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioChk\ck@t Bg, colframe=FolioChk\ck@t Bd, colbacktitle=FolioChk\ck@t Hdr, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=6pt, bottom=4pt, title={\sffamily\scriptsize\bfseries\color{FolioChk\ck@t Muted}\MakeUppercase{#2}}]
+}{%
+  \end{tcolorbox}
+}

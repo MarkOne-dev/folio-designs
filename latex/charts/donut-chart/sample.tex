@@ -1,0 +1,10 @@
+% latex/charts/donut-chart/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=9cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\donutchart[light]{Infrastructure Cost Allocation}{\$42k}{Monthly}{48/black!85/Compute,27/teal!80!black/Storage,15/orange!80!black/Network,10/violet!80!black/Observability}
+\donutchart[dark]{Infrastructure Cost Allocation}{\$42k}{Monthly}{48/blue!50!white/Compute,27/teal!50!white/Storage,15/yellow!60!white/Network,10/purple!50!white/Observability}
+\end{document}

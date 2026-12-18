@@ -1,0 +1,29 @@
+% latex/metadata/signature-block/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Signature Block Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+
+\definecolor{FolioSigLightBg}{HTML}{FFFFFF}\definecolor{FolioSigLightFg}{HTML}{111111}\definecolor{FolioSigLightMuted}{HTML}{52525B}\definecolor{FolioSigLightBd}{HTML}{D4D4D8}\definecolor{FolioSigLightLn}{HTML}{71717A}
+\definecolor{FolioSigDarkBg}{HTML}{1E1E2E}\definecolor{FolioSigDarkFg}{HTML}{CDD6F4}\definecolor{FolioSigDarkMuted}{HTML}{A6ADC8}\definecolor{FolioSigDarkBd}{HTML}{313244}\definecolor{FolioSigDarkLn}{HTML}{585B70}
+
+\NewDocumentCommand{\signer}{O{light} m m m}{%
+  \def\sg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\sg@t{Dark}\fi%
+  \begin{minipage}[t]{0.46\linewidth}
+    \vspace{16pt}
+    \textcolor{FolioSig\sg@t Ln}{\rule{\linewidth}{0.7pt}}\\[2pt]
+    {\sffamily\footnotesize\bfseries\color{FolioSig\sg@t Fg}#2}\\
+    {\sffamily\scriptsize\color{FolioSig\sg@t Muted}#3}\\
+    {\sffamily\tiny\color{FolioSig\sg@t Muted}Date: #4}
+  \end{minipage}%
+}
+
+\NewDocumentEnvironment{signatureblock}{O{light} m}{%
+  \def\sg@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\sg@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioSig\sg@t Bg, colframe=FolioSig\sg@t Bd, arc=4pt, boxrule=0.6pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
+  {\sffamily\scriptsize\bfseries\color{FolioSig\sg@t Muted}\MakeUppercase{#2}}\par\vspace{4pt}%
+}{%
+  \end{tcolorbox}
+}

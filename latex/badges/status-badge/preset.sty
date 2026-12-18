@@ -1,0 +1,81 @@
+% latex/badges/status-badge/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Status Badge & Kbd Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+% Light palette
+\definecolor{FolioBadgeLightNeutralBg}{HTML}{F4F4F5}
+\definecolor{FolioBadgeLightNeutralFg}{HTML}{3F3F46}
+\definecolor{FolioBadgeLightNeutralBd}{HTML}{D4D4D8}
+\definecolor{FolioBadgeLightInfoBg}{HTML}{EFF6FF}
+\definecolor{FolioBadgeLightInfoFg}{HTML}{1D4ED8}
+\definecolor{FolioBadgeLightInfoBd}{HTML}{BFDBFE}
+\definecolor{FolioBadgeLightSuccessBg}{HTML}{F0FDF4}
+\definecolor{FolioBadgeLightSuccessFg}{HTML}{15803D}
+\definecolor{FolioBadgeLightSuccessBd}{HTML}{BBF7D0}
+\definecolor{FolioBadgeLightWarnBg}{HTML}{FFFBEB}
+\definecolor{FolioBadgeLightWarnFg}{HTML}{B45309}
+\definecolor{FolioBadgeLightWarnBd}{HTML}{FDE68A}
+\definecolor{FolioBadgeLightDangerBg}{HTML}{FEF2F2}
+\definecolor{FolioBadgeLightDangerFg}{HTML}{B91C1C}
+\definecolor{FolioBadgeLightDangerBd}{HTML}{FECACA}
+\definecolor{FolioBadgeLightAccentBg}{HTML}{F5F3FF}
+\definecolor{FolioBadgeLightAccentFg}{HTML}{6D28D9}
+\definecolor{FolioBadgeLightAccentBd}{HTML}{DDD6FE}
+
+% Dark palette (Catppuccin Mocha)
+\definecolor{FolioBadgeDarkNeutralBg}{HTML}{313244}
+\definecolor{FolioBadgeDarkNeutralFg}{HTML}{CDD6F4}
+\definecolor{FolioBadgeDarkNeutralBd}{HTML}{45475A}
+\definecolor{FolioBadgeDarkInfoBg}{HTML}{1E293B}
+\definecolor{FolioBadgeDarkInfoFg}{HTML}{89B4FA}
+\definecolor{FolioBadgeDarkInfoBd}{HTML}{334155}
+\definecolor{FolioBadgeDarkSuccessBg}{HTML}{172A24}
+\definecolor{FolioBadgeDarkSuccessFg}{HTML}{A6E3A1}
+\definecolor{FolioBadgeDarkSuccessBd}{HTML}{284B3E}
+\definecolor{FolioBadgeDarkWarnBg}{HTML}{2D2518}
+\definecolor{FolioBadgeDarkWarnFg}{HTML}{F9E2AF}
+\definecolor{FolioBadgeDarkWarnBd}{HTML}{4D3E25}
+\definecolor{FolioBadgeDarkDangerBg}{HTML}{2F1B24}
+\definecolor{FolioBadgeDarkDangerFg}{HTML}{F38BA8}
+\definecolor{FolioBadgeDarkDangerBd}{HTML}{522B3B}
+\definecolor{FolioBadgeDarkAccentBg}{HTML}{272136}
+\definecolor{FolioBadgeDarkAccentFg}{HTML}{CBA6F7}
+\definecolor{FolioBadgeDarkAccentBd}{HTML}{43385E}
+
+% \statusbadge[theme=light|dark, variant=neutral|info|success|warn|danger|accent]{label}
+\NewDocumentCommand{\statusbadge}{O{light} O{neutral} m}{%
+  \def\fb@theme{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fb@theme{Dark}\fi%
+  \def\fb@var{Neutral}%
+  \ifnum\pdfstrcmp{#2}{info}=0\def\fb@var{Info}\fi%
+  \ifnum\pdfstrcmp{#2}{success}=0\def\fb@var{Success}\fi%
+  \ifnum\pdfstrcmp{#2}{warn}=0\def\fb@var{Warn}\fi%
+  \ifnum\pdfstrcmp{#2}{danger}=0\def\fb@var{Danger}\fi%
+  \ifnum\pdfstrcmp{#2}{accent}=0\def\fb@var{Accent}\fi%
+  \tikz[baseline=(n.base)]\node[
+    inner xsep=6pt, inner ysep=2pt,
+    rounded corners=6pt,
+    fill=FolioBadge\fb@theme\fb@var Bg,
+    draw=FolioBadge\fb@theme\fb@var Bd,
+    line width=0.5pt,
+    text=FolioBadge\fb@theme\fb@var Fg,
+    font=\sffamily\footnotesize\bfseries
+  ] (n) {#3};%
+}
+
+% \kbd[light|dark]{key}
+\NewDocumentCommand{\kbd}{O{light} m}{%
+  \def\fb@theme{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fb@theme{Dark}\fi%
+  \tikz[baseline=(k.base)]\node[
+    inner xsep=4.5pt, inner ysep=1.5pt,
+    rounded corners=2.5pt,
+    fill=FolioBadge\fb@theme NeutralBg,
+    draw=FolioBadge\fb@theme NeutralBd,
+    line width=0.6pt,
+    text=FolioBadge\fb@theme NeutralFg,
+    font=\ttfamily\footnotesize
+  ] (k) {#2};%
+}

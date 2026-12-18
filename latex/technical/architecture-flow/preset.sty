@@ -1,0 +1,29 @@
+% latex/technical/architecture-flow/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Architecture Flow Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\definecolor{FolioArLightBg}{HTML}{FFFFFF}\definecolor{FolioArLightNode}{HTML}{FAFAFA}\definecolor{FolioArLightFg}{HTML}{18181B}\definecolor{FolioArLightMuted}{HTML}{71717A}\definecolor{FolioArLightBd}{HTML}{E4E4E7}\definecolor{FolioArLightAcc}{HTML}{111111}
+\definecolor{FolioArDarkBg}{HTML}{1E1E2E}\definecolor{FolioArDarkNode}{HTML}{181825}\definecolor{FolioArDarkFg}{HTML}{CDD6F4}\definecolor{FolioArDarkMuted}{HTML}{A6ADC8}\definecolor{FolioArDarkBd}{HTML}{313244}\definecolor{FolioArDarkAcc}{HTML}{89B4FA}
+
+\NewDocumentCommand{\flownode}{O{light} O{normal} m m}{%
+  \def\ar@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ar@t{Dark}\fi%
+  \def\ar@draw{FolioAr\ar@t Bd}\def\ar@lw{0.7pt}%
+  \ifnum\pdfstrcmp{#2}{highlight}=0\def\ar@draw{FolioAr\ar@t Acc}\def\ar@lw{1.2pt}\fi%
+  \tikz[baseline=(n.base)]\node[
+    draw=\ar@draw, line width=\ar@lw,
+    fill=FolioAr\ar@t Node, rounded corners=4pt, inner xsep=8pt, inner ysep=5pt, align=center
+  ] (n) {\sffamily\footnotesize\bfseries\color{FolioAr\ar@t Fg}#3\\[-2pt]\sffamily\tiny\color{FolioAr\ar@t Muted}#4};%
+}
+
+\NewDocumentEnvironment{architectureflow}{O{light} m}{%
+  \def\ar@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\ar@t{Dark}\fi%
+  \begin{tcolorbox}[colback=FolioAr\ar@t Bg, colframe=FolioAr\ar@t Bd, arc=6pt, boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+  {\sffamily\footnotesize\bfseries\color{FolioAr\ar@t Muted}#2}\par\vspace{6pt}\centering%
+}{%
+  \end{tcolorbox}
+}

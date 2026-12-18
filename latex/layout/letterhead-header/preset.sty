@@ -1,0 +1,31 @@
+% latex/layout/letterhead-header/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Letterhead & Memo Header Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{xparse}
+\tcbuselibrary{skins}
+
+\definecolor{FolioLhLightBg}{HTML}{FFFFFF}\definecolor{FolioLhLightFg}{HTML}{111111}\definecolor{FolioLhLightMuted}{HTML}{52525B}\definecolor{FolioLhLightBd}{HTML}{D4D4D8}\definecolor{FolioLhLightAcc}{HTML}{111111}
+\definecolor{FolioLhDarkBg}{HTML}{1E1E2E}\definecolor{FolioLhDarkFg}{HTML}{CDD6F4}\definecolor{FolioLhDarkMuted}{HTML}{A6ADC8}\definecolor{FolioLhDarkBd}{HTML}{313244}\definecolor{FolioLhDarkAcc}{HTML}{89B4FA}
+
+% \letterheadheader[light|dark]{Org}{Ref}{To}{From}{Date}{Subject}
+\NewDocumentCommand{\letterheadheader}{O{light} m m m m m m}{%
+  \def\lh@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\lh@t{Dark}\fi%
+  \begin{tcolorbox}[
+    enhanced, colback=FolioLh\lh@t Bg, colframe=FolioLh\lh@t Bd,
+    borderline north={2.5pt}{0pt}{FolioLh\lh@t Acc},
+    borderline south={1.2pt}{0pt}{FolioLh\lh@t Acc},
+    arc=0pt, boxrule=0.5pt, left=14pt, right=14pt, top=10pt, bottom=10pt
+  ]
+    {\sffamily\small\bfseries\color{FolioLh\lh@t Acc}\MakeUppercase{#2}} \hfill {\sffamily\footnotesize\color{FolioLh\lh@t Muted}REF: #3}\\[4pt]
+    \textcolor{FolioLh\lh@t Bd}{\rule{\linewidth}{0.5pt}}\\[4pt]
+    \begin{tabular}{@{}p{1.6cm}l@{}}
+      \sffamily\footnotesize\bfseries\color{FolioLh\lh@t Muted}TO: & \sffamily\footnotesize\color{FolioLh\lh@t Fg}#4 \\
+      \sffamily\footnotesize\bfseries\color{FolioLh\lh@t Muted}FROM: & \sffamily\footnotesize\color{FolioLh\lh@t Fg}#5 \\
+      \sffamily\footnotesize\bfseries\color{FolioLh\lh@t Muted}DATE: & \sffamily\footnotesize\color{FolioLh\lh@t Fg}#6 \\
+      \sffamily\footnotesize\bfseries\color{FolioLh\lh@t Muted}SUBJECT: & \sffamily\footnotesize\bfseries\color{FolioLh\lh@t Fg}#7
+    \end{tabular}
+  \end{tcolorbox}
+}

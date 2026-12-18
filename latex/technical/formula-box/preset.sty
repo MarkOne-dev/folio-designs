@@ -1,0 +1,21 @@
+% latex/technical/formula-box/preset.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preset}[2026/12/18 Formula Box Preset]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{amsmath}
+\RequirePackage{xparse}
+
+\definecolor{FolioFrmLightBg}{HTML}{FAFAFA}\definecolor{FolioFrmLightFg}{HTML}{111111}\definecolor{FolioFrmLightMuted}{HTML}{52525B}\definecolor{FolioFrmLightBd}{HTML}{D4D4D8}
+\definecolor{FolioFrmDarkBg}{HTML}{1E1E2E}\definecolor{FolioFrmDarkFg}{HTML}{CDD6F4}\definecolor{FolioFrmDarkMuted}{HTML}{A6ADC8}\definecolor{FolioFrmDarkBd}{HTML}{313244}
+
+% \begin{formulabox}[light|dark]{Title}{EqNumber} ... \end{formulabox}
+\NewDocumentEnvironment{formulabox}{O{light} m m}{%
+  \def\fm@t{Light}\ifnum\pdfstrcmp{#1}{dark}=0\def\fm@t{Dark}\fi%
+  \def\fm@eqnum{#3}%
+  \begin{tcolorbox}[colback=FolioFrm\fm@t Bg, colframe=FolioFrm\fm@t Bd, arc=4pt, boxrule=0.6pt, left=12pt, right=12pt, top=8pt, bottom=8pt, coltext=FolioFrm\fm@t Fg]
+  {\sffamily\scriptsize\bfseries\color{FolioFrm\fm@t Muted}\MakeUppercase{#2}} \hfill {\footnotesize\color{FolioFrm\fm@t Muted}(\fm@eqnum)}\par\vspace{4pt}%
+}{%
+  \end{tcolorbox}
+}

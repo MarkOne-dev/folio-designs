@@ -1,0 +1,19 @@
+% latex/tables/academic-table/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=8.5cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{academictable}[light]{\textbf{Table 1.} Comparative evaluation ($n = 1,240$).}{Note: 5-fold cross-validation means.}{Xrrr}
+  \textbf{Model} & \textbf{Accuracy} & \textbf{F1} & \textbf{Latency} \\ \midrule
+  Baseline Linear & 78.4\% & 0.76 & 2.1 ms \\
+  Proposed Transformer & 93.7\% & 0.93 & 14.2 ms \\
+\end{academictable}
+
+\begin{academictable}[dark]{\textbf{Table 1.} Comparative evaluation ($n = 1,240$).}{Note: 5-fold cross-validation means.}{Xrrr}
+  \textbf{Model} & \textbf{Accuracy} & \textbf{F1} & \textbf{Latency} \\ \midrule
+  Baseline Linear & 78.4\% & 0.76 & 2.1 ms \\
+  Proposed Transformer & 93.7\% & 0.93 & 14.2 ms \\
+\end{academictable}
+\end{document}

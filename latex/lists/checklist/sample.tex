@@ -1,0 +1,19 @@
+% latex/lists/checklist/sample.tex
+\documentclass[10pt]{article}
+\usepackage[paperwidth=14cm, paperheight=7cm, margin=12pt]{geometry}
+\usepackage{preset}
+\pagestyle{empty}
+
+\begin{document}
+\begin{checklist}[light]{Release Readiness}
+  \checkitem[light][done]{Define light and dark color tokens}
+  \checkitem[light][doing]{Verify contrast ratios on PDF export}
+  \checkitem[light][todo]{Publish release notes to stakeholders}
+\end{checklist}
+
+\begin{checklist}[dark]{Release Readiness}
+  \checkitem[dark][done]{Define light and dark color tokens}
+  \checkitem[dark][doing]{Verify contrast ratios on PDF export}
+  \checkitem[dark][todo]{Publish release notes to stakeholders}
+\end{checklist}
+\end{document}
